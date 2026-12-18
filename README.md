@@ -63,7 +63,7 @@ Pour utiliser un autre service (Formspree, Web3Forms, etc.), définissez `VITE_C
    - Build output directory : `dist`
    - Node.js compatibility : `20` ou version supérieure
 4. Ajoutez éventuellement la variable `VITE_CONTACT_ENDPOINT` dans **Settings → Variables and Secrets**.
-5. Ajoutez le domaine personnalisé `nathantchinda.com` dans **Custom domains**.
+5. Ajoutez le domaine personnalisé `nathantchinda.sekuu.com` dans **Custom domains**.
 
 Aucun fichier `_redirects` n'est nécessaire : les routes correspondent à de vrais fichiers `index.html` prérendus et Cloudflare Pages sert automatiquement `dist/404.html` avec un statut 404 pour les URL inconnues.
 

@@ -2,7 +2,7 @@ import { profile, projects, type Language } from "./data";
 import { homePath, projectPath, type Route } from "./router";
 import { translations } from "./translations";
 
-export const SITE_URL = "https://nathantchinda.com";
+export const SITE_URL = "https://nathantchinda.sekuu.com";
 
 export interface SeoAlternate {
   hreflang: string;

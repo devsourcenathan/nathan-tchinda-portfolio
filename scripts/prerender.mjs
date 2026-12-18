@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
 const TEMPLATE_PATH = path.join(DIST, "index.html");
-const SITE_URL = "https://nathantchinda.com";
+const SITE_URL = "https://nathantchinda.sekuu.com";
 
 const serverModule = await import(
   pathToFileURL(path.join(ROOT, "dist-ssr", "entry-server.js")).href
