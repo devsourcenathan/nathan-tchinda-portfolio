@@ -65,6 +65,166 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    {
+    id: "events",
+    name: "Sekuu Events",
+    type: {
+      fr: "Événementiel · Plateforme de sites d'événements",
+      en: "Events · Event website platform"
+    },
+    description: {
+      fr: "Un produit pour créer des espaces numériques dédiés où les hôtes partagent les détails d'un événement et offrent une expérience mémorable à leurs invités.",
+      en: "A product for creating dedicated digital spaces where hosts can share event details and give guests a clear, memorable experience."
+    },
+    longDescription: {
+      fr: "Sekuu Events permet aux organisateurs de lancer rapidement une page événement complète : programme, informations pratiques et réponses des invités, le tout déployé sur une infrastructure Cloudflare rapide et fiable.",
+      en: "Sekuu Events lets organisers launch a complete event page in minutes: schedule, practical information and guest responses, all deployed on fast, reliable Cloudflare infrastructure."
+    },
+    role: {
+      fr: "Conception produit & développement fullstack",
+      en: "Product design & fullstack development"
+    },
+    year: "2024",
+    tags: ["React", "Hono", "Cloudflare", "SaaS"],
+    url: "https://events.sekuu.com/",
+    embeddable: false,
+    accent: "from-violet-300/20 via-fuchsia-500/5 to-transparent",
+    symbol: "E",
+    features: [
+      {
+        title: { fr: "Pages événement dédiées", en: "Dedicated event pages" },
+        text: {
+          fr: "Chaque événement dispose de son propre espace en ligne, prêt à partager.",
+          en: "Every event gets its own ready-to-share online space."
+        }
+      },
+      {
+        title: { fr: "Programme & informations", en: "Schedule & details" },
+        text: {
+          fr: "Les hôtes centralisent le déroulé, le lieu et les consignes pour les invités.",
+          en: "Hosts centralise the schedule, venue and guest instructions in one place."
+        }
+      },
+      {
+        title: { fr: "Expérience invités", en: "Guest experience" },
+        text: {
+          fr: "Une interface claire et élégante, accessible sur mobile et desktop.",
+          en: "A clear, elegant interface accessible on mobile and desktop."
+        }
+      }
+    ],
+    preview: {
+      domain: "events.sekuu.com",
+      accent: "#c084fc",
+      headline: { fr: "Mariage de Sarah & David", en: "Sarah & David's wedding" },
+      badge: { fr: "Événement", en: "Event" },
+      nav: [
+        { fr: "Accueil", en: "Home" },
+        { fr: "Programme", en: "Schedule" },
+        { fr: "RSVP", en: "RSVP" },
+        { fr: "Invités", en: "Guests" }
+      ],
+      stats: [
+        { label: { fr: "Invités", en: "Guests" }, value: "120" },
+        { label: { fr: "Confirmés", en: "Confirmed" }, value: "86" },
+        { label: { fr: "Jours restants", en: "Days left" }, value: "24" }
+      ],
+      cards: [
+        {
+          title: { fr: "Cérémonie", en: "Ceremony" },
+          meta: { fr: "15 juin · 16:00", en: "June 15 · 4:00 PM" }
+        },
+        {
+          title: { fr: "Réception", en: "Reception" },
+          meta: { fr: "Salle Horizon", en: "Horizon Hall" }
+        },
+        {
+          title: { fr: "Réponses RSVP", en: "RSVP responses" },
+          meta: { fr: "86 invités confirmés", en: "86 guests confirmed" }
+        }
+      ]
+    }
+  },
+    {
+    id: "neftya",
+    name: "Neftya",
+    type: {
+      fr: "SaaS · Conception de mobilier",
+      en: "SaaS · Furniture design"
+    },
+    description: {
+      fr: "Un espace de travail numérique qui transforme des idées de mobilier en designs pratiques, vues 2D/3D et plans prêts pour la production.",
+      en: "A digital workspace for turning furniture ideas into practical designs, 2D and 3D views, and production-ready plans."
+    },
+    longDescription: {
+      fr: "Neftya accompagne les créateurs et ateliers de mobilier de l'idée initiale jusqu'au plan de fabrication. L'interface rassemble la conception assistée par IA, les vues 2D et 3D et l'export de plans utilisables en atelier.",
+      en: "Neftya guides furniture makers and workshops from the first idea to the manufacturing plan. The interface combines AI-assisted design, 2D and 3D views and workshop-ready plan exports."
+    },
+    role: {
+      fr: "Conception produit & développement fullstack",
+      en: "Product design & fullstack development"
+    },
+    year: "2025",
+    tags: ["React", "ThreeJs", "3D", "AI", "SaaS"],
+    url: "https://neftya.sekuu.com/",
+    embeddable: true,
+    accent: "from-lime-300/20 via-emerald-400/5 to-transparent",
+    symbol: "N",
+    features: [
+      {
+        title: { fr: "Conception 2D & 3D", en: "2D & 3D design" },
+        text: {
+          fr: "Visualisez chaque meuble sous plusieurs angles avant de lancer la fabrication.",
+          en: "Preview every piece from multiple angles before manufacturing starts."
+        }
+      },
+      {
+        title: { fr: "Plans de production", en: "Production plans" },
+        text: {
+          fr: "Générez des plans clairs et exploitables directement en atelier.",
+          en: "Generate clear, workshop-ready plans directly from the design."
+        }
+      },
+      {
+        title: { fr: "Assistant IA", en: "AI assistant" },
+        text: {
+          fr: "Passez d'une idée décrite en quelques mots à une première proposition structurée.",
+          en: "Turn a short idea description into a structured first draft."
+        }
+      }
+    ],
+    preview: {
+      domain: "neftya.sekuu.com",
+      accent: "#c7f36b",
+      headline: { fr: "Nouveau projet — Table basse", en: "New project — Coffee table" },
+      badge: { fr: "Design 3D", en: "3D design" },
+      nav: [
+        { fr: "Projets", en: "Projects" },
+        { fr: "Nouveau design", en: "New design" },
+        { fr: "Bibliothèque", en: "Library" },
+        { fr: "Exports", en: "Exports" }
+      ],
+      stats: [
+        { label: { fr: "Vues 2D", en: "2D views" }, value: "4" },
+        { label: { fr: "Vues 3D", en: "3D views" }, value: "2" },
+        { label: { fr: "Plans prêts", en: "Plans ready" }, value: "Oui" }
+      ],
+      cards: [
+        {
+          title: { fr: "Table basse Oslo", en: "Oslo coffee table" },
+          meta: { fr: "Structure chêne · Vue 3D prête", en: "Oak frame · 3D view ready" }
+        },
+        {
+          title: { fr: "Étagère modulaire", en: "Modular shelf" },
+          meta: { fr: "Plan de coupe · 4 pages", en: "Cut plan · 4 pages" }
+        },
+        {
+          title: { fr: "Export atelier", en: "Workshop export" },
+          meta: { fr: "PDF prêt à imprimer", en: "Print-ready PDF" }
+        }
+      ]
+    }
+  },
   {
     id: "lakio",
     name: "Lakio",
@@ -328,86 +488,7 @@ export const projects: Project[] = [
       ]
     }
   },
-  {
-    id: "neftya",
-    name: "Neftya",
-    type: {
-      fr: "SaaS · Conception de mobilier",
-      en: "SaaS · Furniture design"
-    },
-    description: {
-      fr: "Un espace de travail numérique qui transforme des idées de mobilier en designs pratiques, vues 2D/3D et plans prêts pour la production.",
-      en: "A digital workspace for turning furniture ideas into practical designs, 2D and 3D views, and production-ready plans."
-    },
-    longDescription: {
-      fr: "Neftya accompagne les créateurs et ateliers de mobilier de l'idée initiale jusqu'au plan de fabrication. L'interface rassemble la conception assistée par IA, les vues 2D et 3D et l'export de plans utilisables en atelier.",
-      en: "Neftya guides furniture makers and workshops from the first idea to the manufacturing plan. The interface combines AI-assisted design, 2D and 3D views and workshop-ready plan exports."
-    },
-    role: {
-      fr: "Conception produit & développement fullstack",
-      en: "Product design & fullstack development"
-    },
-    year: "2025",
-    tags: ["React", "ThreeJs", "3D", "AI", "SaaS"],
-    url: "https://neftya.sekuu.com/",
-    embeddable: true,
-    accent: "from-lime-300/20 via-emerald-400/5 to-transparent",
-    symbol: "N",
-    features: [
-      {
-        title: { fr: "Conception 2D & 3D", en: "2D & 3D design" },
-        text: {
-          fr: "Visualisez chaque meuble sous plusieurs angles avant de lancer la fabrication.",
-          en: "Preview every piece from multiple angles before manufacturing starts."
-        }
-      },
-      {
-        title: { fr: "Plans de production", en: "Production plans" },
-        text: {
-          fr: "Générez des plans clairs et exploitables directement en atelier.",
-          en: "Generate clear, workshop-ready plans directly from the design."
-        }
-      },
-      {
-        title: { fr: "Assistant IA", en: "AI assistant" },
-        text: {
-          fr: "Passez d'une idée décrite en quelques mots à une première proposition structurée.",
-          en: "Turn a short idea description into a structured first draft."
-        }
-      }
-    ],
-    preview: {
-      domain: "neftya.sekuu.com",
-      accent: "#c7f36b",
-      headline: { fr: "Nouveau projet — Table basse", en: "New project — Coffee table" },
-      badge: { fr: "Design 3D", en: "3D design" },
-      nav: [
-        { fr: "Projets", en: "Projects" },
-        { fr: "Nouveau design", en: "New design" },
-        { fr: "Bibliothèque", en: "Library" },
-        { fr: "Exports", en: "Exports" }
-      ],
-      stats: [
-        { label: { fr: "Vues 2D", en: "2D views" }, value: "4" },
-        { label: { fr: "Vues 3D", en: "3D views" }, value: "2" },
-        { label: { fr: "Plans prêts", en: "Plans ready" }, value: "Oui" }
-      ],
-      cards: [
-        {
-          title: { fr: "Table basse Oslo", en: "Oslo coffee table" },
-          meta: { fr: "Structure chêne · Vue 3D prête", en: "Oak frame · 3D view ready" }
-        },
-        {
-          title: { fr: "Étagère modulaire", en: "Modular shelf" },
-          meta: { fr: "Plan de coupe · 4 pages", en: "Cut plan · 4 pages" }
-        },
-        {
-          title: { fr: "Export atelier", en: "Workshop export" },
-          meta: { fr: "PDF prêt à imprimer", en: "Print-ready PDF" }
-        }
-      ]
-    }
-  },
+
   {
     id: "sekuu",
     name: "Sekuu",
@@ -488,86 +569,7 @@ export const projects: Project[] = [
       ]
     }
   },
-  {
-    id: "events",
-    name: "Sekuu Events",
-    type: {
-      fr: "Événementiel · Plateforme de sites d'événements",
-      en: "Events · Event website platform"
-    },
-    description: {
-      fr: "Un produit pour créer des espaces numériques dédiés où les hôtes partagent les détails d'un événement et offrent une expérience mémorable à leurs invités.",
-      en: "A product for creating dedicated digital spaces where hosts can share event details and give guests a clear, memorable experience."
-    },
-    longDescription: {
-      fr: "Sekuu Events permet aux organisateurs de lancer rapidement une page événement complète : programme, informations pratiques et réponses des invités, le tout déployé sur une infrastructure Cloudflare rapide et fiable.",
-      en: "Sekuu Events lets organisers launch a complete event page in minutes: schedule, practical information and guest responses, all deployed on fast, reliable Cloudflare infrastructure."
-    },
-    role: {
-      fr: "Conception produit & développement fullstack",
-      en: "Product design & fullstack development"
-    },
-    year: "2024",
-    tags: ["React", "Hono", "Cloudflare", "SaaS"],
-    url: "https://events.sekuu.com/",
-    embeddable: false,
-    accent: "from-violet-300/20 via-fuchsia-500/5 to-transparent",
-    symbol: "E",
-    features: [
-      {
-        title: { fr: "Pages événement dédiées", en: "Dedicated event pages" },
-        text: {
-          fr: "Chaque événement dispose de son propre espace en ligne, prêt à partager.",
-          en: "Every event gets its own ready-to-share online space."
-        }
-      },
-      {
-        title: { fr: "Programme & informations", en: "Schedule & details" },
-        text: {
-          fr: "Les hôtes centralisent le déroulé, le lieu et les consignes pour les invités.",
-          en: "Hosts centralise the schedule, venue and guest instructions in one place."
-        }
-      },
-      {
-        title: { fr: "Expérience invités", en: "Guest experience" },
-        text: {
-          fr: "Une interface claire et élégante, accessible sur mobile et desktop.",
-          en: "A clear, elegant interface accessible on mobile and desktop."
-        }
-      }
-    ],
-    preview: {
-      domain: "events.sekuu.com",
-      accent: "#c084fc",
-      headline: { fr: "Mariage de Sarah & David", en: "Sarah & David's wedding" },
-      badge: { fr: "Événement", en: "Event" },
-      nav: [
-        { fr: "Accueil", en: "Home" },
-        { fr: "Programme", en: "Schedule" },
-        { fr: "RSVP", en: "RSVP" },
-        { fr: "Invités", en: "Guests" }
-      ],
-      stats: [
-        { label: { fr: "Invités", en: "Guests" }, value: "120" },
-        { label: { fr: "Confirmés", en: "Confirmed" }, value: "86" },
-        { label: { fr: "Jours restants", en: "Days left" }, value: "24" }
-      ],
-      cards: [
-        {
-          title: { fr: "Cérémonie", en: "Ceremony" },
-          meta: { fr: "15 juin · 16:00", en: "June 15 · 4:00 PM" }
-        },
-        {
-          title: { fr: "Réception", en: "Reception" },
-          meta: { fr: "Salle Horizon", en: "Horizon Hall" }
-        },
-        {
-          title: { fr: "Réponses RSVP", en: "RSVP responses" },
-          meta: { fr: "86 invités confirmés", en: "86 guests confirmed" }
-        }
-      ]
-    }
-  }
+
 ];
 
 export const services: {
