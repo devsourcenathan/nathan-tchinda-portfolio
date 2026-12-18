@@ -1,0 +1,18 @@
+{
+  "name": "Nathan Tchinda — Développeur Fullstack",
+  "short_name": "Nathan T.",
+  "description": "Développeur fullstack au Cameroun : sites web, plateformes SaaS, applications fintech et mobiles.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
