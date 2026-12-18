@@ -5,47 +5,59 @@ export const translations = {
     meta: {
       title: "Nathan Tchinda — Fullstack Developer & SaaS Builder",
       description:
-        "Nathan Tchinda is a fullstack developer based in Cameroon building SaaS platforms, fintech products, web applications and mobile experiences for clients worldwide."
+        "Nathan Tchinda is a fullstack developer based in Cameroon building SaaS platforms, fintech products, AI-powered web applications and mobile experiences for clients worldwide."
     },
-    nav: { work: "Work", services: "Services", about: "About", contact: "Contact", start: "Let's talk" },
+    skip: "Skip to content",
+    nav: { work: "Work", services: "Services", about: "About", contact: "Contact", start: "Let's talk", home: "Home" },
     hero: {
       eyebrow: "INDEPENDENT FULLSTACK DEVELOPER · CAMEROON",
       titleA: "I build digital",
       titleB: "products that",
       titleC: "move businesses",
       titleD: "forward.",
-      intro: "I design and develop thoughtful digital experiences — from business websites to SaaS platforms and custom applications.",
+      intro: "I design and develop thoughtful digital experiences — from business websites to SaaS platforms, AI-powered tools and custom applications.",
       cta: "Start a project",
       work: "Explore my work",
-      availability: "Available for selected projects"
+      cv: "Download my CV",
+      availability: "Available for selected projects",
+      photoAlt: "Portrait of Nathan Tchinda, fullstack developer",
+      photoCaption: "Nathan Tchinda — Fullstack developer",
+      photoBadge: "Open to projects",
+      photoExp: "Fullstack · SaaS · AI",
+      scroll: "Scroll"
     },
-    ticker: "WEB DEVELOPMENT - MOBILE APP BUILD - SAAS PRODUCTS - AUTOMATION - MOBILE EXPERIENCES",
+    ticker: "WEB DEVELOPMENT - MOBILE APPS - SAAS PRODUCTS - AI & AGENTS - AUTOMATION - CLOUD",
     work: {
       eyebrow: "SELECTED WORK",
       title: "Ideas turned into",
       titleAccent: "digital products.",
-      intro: "Six products and platforms I have designed and built, across SaaS, fintech, EdTech and events. Open any project to preview it directly on this page.",
-      view: "Preview project",
-      previewShort: "Preview",
-      all: "Have something in mind? Let's build it."
+      intro: "Six real products and platforms I have designed and built, across SaaS, fintech, EdTech and events. Every preview is a real screenshot of the live site.",
+      view: "View project",
+      viewShort: "View",
+      all: "Have something in mind? Let's build it.",
+      pagination: "Project pagination",
+      pagePrev: "Previous page",
+      pageNext: "Next page",
+      pageLabel: "Page",
+      of: "of",
+      goToPage: "Go to page",
+      pageStatus: "projects displayed",
+      totalLabel: "projects in total"
     },
     preview: {
-      eyebrow: "PROJECT PREVIEW",
-      close: "Close preview",
-      live: "Live preview",
-      demo: "Illustrative demo",
-      loading: "Loading live preview…",
-      mockNote: "Illustrative preview of the interface. Switch to the live preview to explore the real product.",
-      blockedNote: "This website does not allow embedding inside another page, so here is an illustrative preview of the interface.",
+      eyebrow: "PROJECT OVERVIEW",
       highlights: "Key features",
       role: "My role",
       year: "Year",
       external: "Open the live site",
-      iframeTitle: "Live project preview",
-      directHint: "Click the preview to open the project page with a live preview.",
       back: "Back to projects",
       otherProjects: "Other projects",
-      pageTitle: "Project overview"
+      screenshots: "Real screenshots",
+      screenshotsHint: "Captured from the live website.",
+      showCapture: "Show screenshot",
+      capture: "Screenshot",
+      liveBadge: "Live site screenshot",
+      openProject: "Open project page"
     },
     notFound: {
       eyebrow: "ERROR 404",
@@ -58,7 +70,7 @@ export const translations = {
       eyebrow: "WHAT I DO",
       title: "Engineering with",
       accent: "a clear purpose.",
-      intro: "I help businesses and teams move from an idea or a bottleneck to a working digital solution.",
+      intro: "I help businesses and teams move from an idea or a bottleneck to a working digital product — from web platforms to applied AI, mobile apps and cloud infrastructure.",
       more: "Discuss your needs"
     },
     process: {
@@ -81,7 +93,23 @@ export const translations = {
       location: "Based in Cameroon. Open to remote collaboration worldwide.",
       photoAlt: "Portrait of Nathan Tchinda"
     },
-    stack: "TOOLS I WORK WITH",
+    stack: {
+      eyebrow: "STACK & TOOLS",
+      title: "A complete toolkit,",
+      accent: "from prototype to production.",
+      intro: "The technologies I use every day to design, build, deploy and maintain reliable digital products."
+    },
+    faq: {
+      eyebrow: "FREQUENT QUESTIONS",
+      title: "Everything you",
+      accent: "need to know.",
+      items: [
+        ["What kind of projects do you take on?", "Business websites, SaaS platforms, fintech and EdTech products, AI integrations, automation workflows and mobile or PWA applications."],
+        ["Do you work remotely?", "Yes. I am based in Cameroon and collaborate remotely with clients worldwide, in French and English."],
+        ["How long does a project take?", "A landing page or business website usually takes 1 to 3 weeks. A SaaS MVP typically takes 4 to 8 weeks, depending on scope."],
+        ["How do we start?", "Email me at tngislain@gmail.com, message me on WhatsApp at +237 659 497 828, or use the contact form below. I reply within 24–48 business hours."]
+      ] as [string, string][]
+    },
     contact: {
       eyebrow: "HAVE A PROJECT IN MIND?",
       title: "Let's make",
@@ -92,6 +120,7 @@ export const translations = {
       whatsapp: "Chat on WhatsApp",
       copy: "Copy",
       copied: "Copied!",
+      cv: "Download my CV (PDF)",
       name: "Your name",
       emailLabel: "Your email",
       subject: "What do you need?",
@@ -103,53 +132,65 @@ export const translations = {
       mailtoFallback: "Send directly from your email app",
       required: "Please complete all fields with a valid email."
     },
-    footer: { line: "Building useful things for the digital world.", rights: "All rights reserved.", top: "Back to top" }
+    footer: { line: "Building useful things for the digital world.", rights: "All rights reserved.", top: "Back to top", cv: "CV" }
   },
   fr: {
     meta: {
       title: "Nathan Tchinda — Développeur Fullstack & Créateur de SaaS",
       description:
-        "Nathan Tchinda, développeur fullstack au Cameroun : sites web, plateformes SaaS, applications fintech et mobiles pour des clients partout dans le monde."
+        "Nathan Tchinda, développeur fullstack au Cameroun : sites web, plateformes SaaS, applications fintech, IA appliquée et applications mobiles pour des clients partout dans le monde."
     },
-    nav: { work: "Projets", services: "Services", about: "À propos", contact: "Contact", start: "Discutons" },
+    skip: "Aller au contenu",
+    nav: { work: "Projets", services: "Services", about: "À propos", contact: "Contact", start: "Discutons", home: "Accueil" },
     hero: {
       eyebrow: "DÉVELOPPEUR FULLSTACK INDÉPENDANT",
       titleA: "Je conçois des",
       titleB: "produits digitaux",
       titleC: "qui font avancer",
       titleD: "les entreprises.",
-      intro: "Je conçois et développe des expériences numériques utiles, des sites professionnels aux plateformes SaaS et applications sur mesure.",
+      intro: "Je conçois et développe des expériences numériques utiles, des sites professionnels aux plateformes SaaS, outils IA et applications sur mesure.",
       cta: "Démarrer un projet",
       work: "Voir mes réalisations",
-      availability: "Disponible pour de nouveaux projets"
+      cv: "Télécharger mon CV",
+      availability: "Disponible pour de nouveaux projets",
+      photoAlt: "Portrait de Nathan Tchinda, développeur fullstack",
+      photoCaption: "Nathan Tchinda — Développeur fullstack",
+      photoBadge: "Ouvert aux projets",
+      photoExp: "Fullstack · SaaS · IA",
+      scroll: "Défiler"
     },
-    ticker: "DÉVELOPPEMENT WEB - APPLICATION MOBILE - PRODUITS SAAS - AUTOMATISATION - MOBILE",
+    ticker: "DÉVELOPPEMENT WEB - APPLICATIONS MOBILES - PRODUITS SAAS - IA & AGENTS - AUTOMATISATION - CLOUD",
     work: {
       eyebrow: "PROJETS SÉLECTIONNÉS",
       title: "Des idées transformées",
       titleAccent: "en produits digitaux.",
-      intro: "Six produits et plateformes que j'ai conçus et développés, du SaaS à la fintech en passant par l'EdTech et l'événementiel. Ouvrez un projet pour en voir l'aperçu directement sur cette page.",
-      view: "Voir l'aperçu",
-      previewShort: "Aperçu",
-      all: "Vous avez une idée ? Construisons-la ensemble."
+      intro: "Six produits et plateformes que j'ai conçus et développés, du SaaS à la fintech en passant par l'EdTech et l'événementiel. Chaque aperçu est une vraie capture du site en ligne.",
+      view: "Voir le projet",
+      viewShort: "Voir",
+      all: "Vous avez une idée ? Construisons-la ensemble.",
+      pagination: "Pagination des projets",
+      pagePrev: "Page précédente",
+      pageNext: "Page suivante",
+      pageLabel: "Page",
+      of: "sur",
+      goToPage: "Aller à la page",
+      pageStatus: "projets affichés",
+      totalLabel: "projets au total"
     },
     preview: {
       eyebrow: "APERÇU DU PROJET",
-      close: "Fermer l'aperçu",
-      live: "Aperçu en direct",
-      demo: "Démo illustrée",
-      loading: "Chargement de l'aperçu en direct…",
-      mockNote: "Aperçu illustratif de l'interface. Passez en aperçu en direct pour explorer le vrai produit.",
-      blockedNote: "Ce site n'autorise pas l'intégration dans une autre page : voici un aperçu illustratif de l'interface.",
       highlights: "Points clés",
       role: "Mon rôle",
       year: "Année",
       external: "Ouvrir le site en ligne",
-      iframeTitle: "Aperçu en direct du projet",
-      directHint: "Cliquez sur l'aperçu pour ouvrir la page du projet avec un aperçu en direct.",
       back: "Retour aux projets",
       otherProjects: "Autres projets",
-      pageTitle: "Présentation du projet"
+      screenshots: "Captures réelles",
+      screenshotsHint: "Captures issues du site en ligne.",
+      showCapture: "Afficher la capture",
+      capture: "Capture",
+      liveBadge: "Capture du site en ligne",
+      openProject: "Ouvrir la page du projet"
     },
     notFound: {
       eyebrow: "ERREUR 404",
@@ -162,7 +203,7 @@ export const translations = {
       eyebrow: "MES SERVICES",
       title: "La technologie",
       accent: "au service du concret.",
-      intro: "J'accompagne les entreprises et les équipes, de l'idée ou du problème jusqu'à une solution numérique fonctionnelle.",
+      intro: "J'accompagne les entreprises et les équipes, de l'idée ou du problème jusqu'à un produit numérique fonctionnel — du web à l'IA appliquée, en passant par le mobile et le cloud.",
       more: "Parlons de vos besoins"
     },
     process: {
@@ -174,7 +215,7 @@ export const translations = {
         ["02", "Planifier", "Je définis un périmètre réaliste, une approche technique et des étapes de livraison."],
         ["03", "Construire", "Je développe par itérations ciblées avec une communication transparente."],
         ["04", "Livrer", "Nous validons, mettons en ligne et identifions les prochaines améliorations."]
-      ]
+      ] as [string, string, string][]
     },
     about: {
       eyebrow: "QUELQUES MOTS SUR MOI",
@@ -185,7 +226,23 @@ export const translations = {
       location: "Basé au Cameroun. Ouvert aux collaborations à distance partout dans le monde.",
       photoAlt: "Portrait de Nathan Tchinda"
     },
-    stack: "MES OUTILS DE TRAVAIL",
+    stack: {
+      eyebrow: "STACK & OUTILS",
+      title: "Une boîte à outils complète,",
+      accent: "du prototype à la production.",
+      intro: "Les technologies que j'utilise au quotidien pour concevoir, développer, déployer et maintenir des produits numériques fiables."
+    },
+    faq: {
+      eyebrow: "QUESTIONS FRÉQUENTES",
+      title: "Tout ce qu'il faut",
+      accent: "savoir avant de démarrer.",
+      items: [
+        ["Quels types de projets acceptez-vous ?", "Sites professionnels, plateformes SaaS, produits fintech et EdTech, intégrations d'IA, automatisations métiers et applications mobiles ou PWA."],
+        ["Travaillez-vous à distance ?", "Oui. Je suis basé au Cameroun et je collabore à distance avec des clients partout dans le monde, en français comme en anglais."],
+        ["Combien de temps prend un projet ?", "Un site vitrine ou une landing page demande généralement 1 à 3 semaines. Un MVP SaaS prend en moyenne 4 à 8 semaines selon le périmètre."],
+        ["Comment démarrer ?", "Écrivez-moi à tngislain@gmail.com, sur WhatsApp au +237 659 497 828, ou via le formulaire de contact ci-dessous. Je réponds sous 24 à 48 h ouvrées."]
+      ] as [string, string][]
+    },
     contact: {
       eyebrow: "UN PROJET EN TÊTE ?",
       title: "Donnons vie",
@@ -196,6 +253,7 @@ export const translations = {
       whatsapp: "Discuter sur WhatsApp",
       copy: "Copier",
       copied: "Copié !",
+      cv: "Télécharger mon CV (PDF)",
       name: "Votre nom",
       emailLabel: "Votre e-mail",
       subject: "De quoi avez-vous besoin ?",
@@ -207,7 +265,7 @@ export const translations = {
       mailtoFallback: "Envoyer directement depuis votre messagerie",
       required: "Veuillez remplir tous les champs avec une adresse e-mail valide."
     },
-    footer: { line: "Construire des solutions utiles pour le monde numérique.", rights: "Tous droits réservés.", top: "Retour en haut" }
+    footer: { line: "Construire des solutions utiles pour le monde numérique.", rights: "Tous droits réservés.", top: "Retour en haut", cv: "CV" }
   }
 } as const;
 

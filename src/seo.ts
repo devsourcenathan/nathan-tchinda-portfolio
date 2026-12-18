@@ -1,4 +1,4 @@
-import { profile, projects, type Language } from "./data";
+import { profile, projects, services, type Language } from "./data";
 import { homePath, projectPath, type Route } from "./router";
 import { translations } from "./translations";
 
@@ -19,12 +19,13 @@ export interface Seo {
   ogLocale: string;
   ogLocaleAlternate: string;
   ogImage: string;
+  ogImageAlt: string;
   robots: string;
   jsonLd: Record<string, unknown> | null;
 }
 
 function personNode(lang: Language) {
-  const socials = profile.socials.map((social) => social.url);
+  const socials = profile.socials.filter((social) => social.url).map((social) => social.url);
   return {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
@@ -34,16 +35,25 @@ function personNode(lang: Language) {
     jobTitle: lang === "fr" ? "Développeur Fullstack" : "Fullstack Developer",
     description:
       lang === "fr"
-        ? "Développeur fullstack indépendant basé au Cameroun, créateur de plateformes SaaS, applications fintech, web et mobiles."
-        : "Independent fullstack developer based in Cameroon, building SaaS platforms, fintech products, web and mobile applications.",
+        ? "Développeur fullstack indépendant basé au Cameroun, créateur de plateformes SaaS, applications fintech, web et mobiles, et d'outils IA."
+        : "Independent fullstack developer based in Cameroon, building SaaS platforms, fintech products, web and mobile applications and AI-powered tools.",
     email: `mailto:${profile.email}`,
     telephone: profile.phone,
     address: { "@type": "PostalAddress", addressCountry: "CM" },
     knowsLanguage: ["fr", "en"],
     knowsAbout:
       lang === "fr"
-        ? ["Développement web", "SaaS", "React", "Next.js", "TypeScript", "Laravel", "Flutter", "Automatisation"]
-        : ["Web development", "SaaS", "React", "Next.js", "TypeScript", "Laravel", "Flutter", "Automation"],
+        ? ["Développement web", "SaaS", "React", "Next.js", "TypeScript", "Laravel", "Flutter", "IA appliquée", "Agents LLM", "Automatisation", "Cloud & DevOps"]
+        : ["Web development", "SaaS", "React", "Next.js", "TypeScript", "Laravel", "Flutter", "Applied AI", "LLM agents", "Automation", "Cloud & DevOps"],
+    makesOffer: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title[lang],
+        description: service.description[lang],
+        provider: { "@id": `${SITE_URL}/#person` }
+      }
+    })),
     ...(socials.length > 0 ? { sameAs: socials } : {})
   };
 }
@@ -52,6 +62,7 @@ function homeSeo(lang: Language): Seo {
   const meta = translations[lang].meta;
   const frAlt = `${SITE_URL}${homePath("fr")}`;
   const enAlt = `${SITE_URL}${homePath("en")}`;
+  const faq = translations[lang].faq;
   return {
     lang,
     title: meta.title,
@@ -66,6 +77,7 @@ function homeSeo(lang: Language): Seo {
     ogLocale: lang === "fr" ? "fr_FR" : "en_US",
     ogLocaleAlternate: lang === "fr" ? "en_US" : "fr_FR",
     ogImage: `${SITE_URL}/og-image.png`,
+    ogImageAlt: lang === "fr" ? "Nathan Tchinda — Développeur Fullstack" : "Nathan Tchinda — Fullstack Developer",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     jsonLd: {
       "@context": "https://schema.org",
@@ -75,9 +87,19 @@ function homeSeo(lang: Language): Seo {
           "@type": "WebSite",
           "@id": `${SITE_URL}/#website`,
           url: `${SITE_URL}/`,
-          name: lang === "fr" ? "Nathan Tchinda — Portfolio" : "Nathan Tchinda — Portfolio",
+          name: "Nathan Tchinda — Portfolio",
           inLanguage: ["fr", "en"],
           publisher: { "@id": `${SITE_URL}/#person` }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `${SITE_URL}${homePath(lang)}#faq`,
+          inLanguage: lang,
+          mainEntity: faq.items.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer }
+          }))
         }
       ]
     }
@@ -105,7 +127,8 @@ function projectSeo(projectId: string, lang: Language): Seo {
     ogType: "article",
     ogLocale: lang === "fr" ? "fr_FR" : "en_US",
     ogLocaleAlternate: lang === "fr" ? "en_US" : "fr_FR",
-    ogImage: `${SITE_URL}/og-image.png`,
+    ogImage: `${SITE_URL}${project.ogImage}`,
+    ogImageAlt: `${project.name} — ${project.type[lang]}`,
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     jsonLd: {
       "@context": "https://schema.org",
@@ -117,6 +140,7 @@ function projectSeo(projectId: string, lang: Language): Seo {
           name: project.name,
           description: project.description[lang],
           url: `${SITE_URL}${path}`,
+          image: `${SITE_URL}${project.ogImage}`,
           inLanguage: lang,
           genre: project.type[lang],
           keywords: project.tags.join(", "),
@@ -158,6 +182,7 @@ export function getSeo(route: Route): Seo {
     ogLocale: "fr_FR",
     ogLocaleAlternate: "en_US",
     ogImage: `${SITE_URL}/og-image.png`,
+    ogImageAlt: "Nathan Tchinda — Développeur Fullstack",
     robots: "noindex, follow",
     jsonLd: null
   };

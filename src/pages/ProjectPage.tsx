@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { projects, type Language, type Project } from "../data";
 import type { Translation } from "../translations";
 import { homePath, projectPath } from "../router";
-import { ProjectPreview } from "../components/ProjectPreview";
+import { ProjectGallery } from "../components/ProjectGallery";
 
 interface ProjectPageProps {
   project: Project;
@@ -35,7 +35,7 @@ export function ProjectPage({ project, number, language, t }: ProjectPageProps) 
       </header>
 
       <div className="project-page-body">
-        <ProjectPreview project={project} language={language} t={t} />
+        <ProjectGallery project={project} language={language} t={t} />
 
         <aside className="modal-info">
           <p className="modal-long">{project.longDescription[language]}</p>
@@ -66,7 +66,7 @@ export function ProjectPage({ project, number, language, t }: ProjectPageProps) 
             </ul>
           </div>
 
-          <a href={project.url} target="_blank" rel="noreferrer" className="modal-external">
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="modal-external">
             {t.preview.external}
             <ArrowUpRight size={15} />
           </a>
@@ -78,6 +78,14 @@ export function ProjectPage({ project, number, language, t }: ProjectPageProps) 
         <div className="other-projects-grid">
           {otherProjects.map((item) => (
             <a key={item.id} href={projectPath(language, item.id)} className="other-project-link">
+              <img
+                src={item.coverSmall}
+                alt=""
+                width={480}
+                height={300}
+                loading="lazy"
+                decoding="async"
+              />
               <span>
                 <strong>{item.name}</strong>
                 <small>{item.type[language]}</small>

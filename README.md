@@ -4,18 +4,24 @@ Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS,
 
 ## Fonctionnalités
 
-- **6 projets** avec pages dédiées prérendues et aperçu intégré directement sur le site (iframe en direct quand le site l'autorise, sinon aperçu illustratif de l'interface).
+- **6 projets** avec pages dédiées prérendues et **vraies captures d'écran** des sites en ligne (WebP optimisés, galerie de 3 captures par projet, image de couverture sur la home).
+- **Pagination des projets** sur la home : 3 projets par page, contrôles accessibles (`aria-current`, libellés complets). Les 6 projets restent présents dans le HTML prérendu (les pages inactives sont masquées via `hidden`) pour le SEO.
+- **Photo de profil dans le hero** (formats WebP 640/1000 px, préchargée avec `fetchpriority="high"`), ainsi que dans la section « À propos ».
+- **CV en ligne** : bouton « Télécharger mon CV » dans le hero, la section « À propos », le contact, le footer et le menu mobile (`public/cv-nathan-tchinda.pdf`, 2 pages, généré à partir des données réelles du portfolio).
+- **Services enrichis** (6 domaines : Web & applications, SaaS & MVP, IA appliquée & agents LLM, Automatisation & intégrations, Mobile & PWA, Cloud/DevOps & sécurité) et **section stack** par catégories avec icônes et tags.
+- **FAQ** bilingue (intégrée aussi au JSON-LD `FAQPage`) et méthode de travail en 4 étapes.
 - **Routes réelles FR/EN** :
   - `/` — accueil français
   - `/en/` — accueil anglais
   - `/projets/<id>/` — page projet en français
   - `/en/projects/<id>/` — page projet en anglais
   - `/404.html` — vraie page 404 servie avec le statut HTTP 404
-- **Prérendu SEO (SSG)** : chaque route est rendue en HTML statique au build avec son propre `<title>`, sa description, sa canonical, ses liens `hreflang`, ses métadonnées Open Graph/Twitter et son JSON-LD (Person, WebSite, CreativeWork, BreadcrumbList).
+- **Prérendu SEO (SSG)** : chaque route est rendue en HTML statique au build avec son propre `<title>`, sa description, sa canonical, ses liens `hreflang`, ses métadonnées Open Graph/Twitter et son JSON-LD (Person, WebSite, FAQPage, CreativeWork, BreadcrumbList, services).
+- **Agentic Browsing** : `public/llms.txt` (résumé Markdown pour les LLM), manifeste ARD `public/.well-known/ai-catalog.json` et `public/.well-known/ard.json` (même contenu), lien `<link rel="ai-catalog">` et directive `Agentmap:` dans `robots.txt`.
+- **Performance** : polices auto-hébergées (`public/fonts/*.woff2`, `font-display: swap`, préchargement Manrope), suppression de framer-motion et des Google Fonts, images WebP responsives, `sourcemap: false`, animations CSS avec `prefers-reduced-motion`.
 - **Formulaire de contact 100% frontend** : envoi direct depuis `src/lib/contact.ts`, sans dossier `functions/api`. Par défaut via FormSubmit AJAX pour `tngislain@gmail.com`, avec repli `mailto:` pré-rempli en cas d'échec.
 - **Coordonnées visibles** dans le hero, la section contact (avec boutons copier), le menu mobile et le footer.
-- **Photo de profil** dans la section « À propos » (`public/profil.jpg`, optimisée en 1000×1000).
-- **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les 14 URLs et les alternates hreflang, image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`).
+- **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les 14 URLs et les alternates hreflang, image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`), accessibilité clavier (skip link, focus visible, labels explicites).
 
 ## Installation locale
 
@@ -39,7 +45,30 @@ Le build exécute :
 1. `tsc -b` — vérification TypeScript
 2. `vite build` — build client dans `dist/`
 3. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` — bundle serveur pour le prérendu
-4. `node scripts/prerender.mjs` — génère les 15 pages HTML statiques (`index.html`, `/en/`, pages projets FR/EN, `404.html`) et le `sitemap.xml`
+4. `node scripts/prerender.mjs` — génère les 15 pages HTML statiques (`index.html`, `/en/`, pages projets FR/EN, `404.html`), le `sitemap.xml` et injecte le préchargement de la photo du hero sur les pages d'accueil
+
+## CV (PDF)
+
+Le CV est servi depuis `public/cv-nathan-tchinda.pdf` et référencé par `profile.cv` dans `src/data.ts` (utilisé par tous les boutons de téléchargement).
+
+**Pour le remplacer par votre propre CV :**
+
+1. Déposez votre PDF dans `public/` (par exemple `public/cv-nathan-tchinda.pdf` pour écraser l'existant).
+2. Si vous changez de nom de fichier, mettez à jour `profile.cv` dans `src/data.ts`.
+3. Mettez à jour la section CV de `public/llms.txt` et l'entrée `/cv-nathan-tchinda.pdf` dans `public/_headers` si le nom change.
+4. Relancez `npm run build`.
+
+Le fichier actuel a été généré à partir des informations réelles du portfolio (profil, 6 projets, compétences, services, méthode, langues et contacts).
+
+## Captures d'écran des projets
+
+Chaque projet dispose dans `public/projects/<id>/` de :
+
+- `cover.webp` (960×600) et `cover-sm.webp` (480×300) pour la carte de la home ;
+- `01.webp`, `02.webp`, `03.webp` (1440×900) et leurs variantes `-sm.webp` (720×450) pour la galerie de la page projet ;
+- `og.jpg` (1200×630) pour l'image sociale.
+
+Les chemins, tailles et textes alternatifs bilingues sont déclarés dans `src/data.ts` (`cover`, `coverSmall`, `screenshots`, `ogImage`). Pour remplacer une capture, déposez les nouveaux fichiers WebP aux mêmes dimensions et chemins, puis mettez à jour les `alt` dans `src/data.ts`.
 
 ## Formulaire de contact (envoi direct)
 
@@ -69,21 +98,37 @@ Aucun fichier `_redirects` n'est nécessaire : les routes correspondent à de vr
 
 ## Personnalisation
 
-- **Coordonnées et réseaux sociaux** : `src/data.ts` (`profile.email`, `profile.phone`, `profile.phoneDisplay`, `profile.whatsapp`, `profile.socials`). Les URLs ajoutées dans `profile.socials` sont automatiquement injectées dans le JSON-LD `sameAs`.
-- **Projets** : `src/data.ts` (descriptions bilingues, fonctionnalités, tags, aperçu, `embeddable` pour autoriser ou non l'iframe en direct).
-- **Traductions** : `src/translations.ts`.
-- **Photo** : remplacez `public/profil.jpg` (format carré recommandé, 1000×1000).
+- **Coordonnées et réseaux sociaux** : `src/data.ts` (`profile.email`, `profile.phone`, `profile.phoneDisplay`, `profile.whatsapp`, `profile.cv`, `profile.socials`). Les URLs ajoutées dans `profile.socials` sont automatiquement injectées dans le JSON-LD `sameAs`.
+- **Projets** : `src/data.ts` (descriptions bilingues, fonctionnalités, tags, captures, URL du site en ligne).
+- **Services et compétences** : `src/data.ts` (`services`, `skills`).
+- **Traductions** : `src/translations.ts` (interface, pagination, FAQ, CV, galerie).
+- **Photo** : remplacez `public/profil.jpg` (format carré recommandé, 1000×1000) puis régénérez `public/profil-640.webp` et `public/profil-1000.webp` (par exemple avec `sharp`).
 - **Image sociale** : remplacez `public/og-image.png` (1200×630 PNG).
 - **SEO par défaut** : `src/seo.ts` et `index.html`.
+- **Polices** : les fichiers de `public/fonts/` sont déclarés dans `src/styles.css` via `@font-face` et préchargés dans `index.html`.
+- **Ressources pour agents/LLM** : `public/llms.txt`, `public/.well-known/ai-catalog.json` et `public/.well-known/ard.json` (gardez ces deux JSON identiques), `public/robots.txt` et `public/_headers`.
 
 ## Structure
 
 ```text
 public/
+  .well-known/
+    ai-catalog.json
+    ard.json
+  fonts/
+    dm-mono-400-latin.woff2
+    dm-mono-500-latin.woff2
+    manrope-400-800-latin.woff2
+  projects/
+    <id>/ (cover.webp, cover-sm.webp, 01..03.webp, *-sm.webp, og.jpg)
   _headers
+  cv-nathan-tchinda.pdf
   favicon.svg
+  llms.txt
   manifest.webmanifest
   og-image.png
+  profil-640.webp
+  profil-1000.webp
   profil.jpg
   robots.txt
   sitemap.xml
@@ -91,8 +136,7 @@ scripts/
   prerender.mjs
 src/
   components/
-    ProjectMock.tsx
-    ProjectPreview.tsx
+    ProjectGallery.tsx
     SiteFooter.tsx
     SiteHeader.tsx
   lib/

@@ -1,0 +1,25 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Nathan Tchinda — Fullstack Developer",
+    "identifier": "urn:air:nathantchinda.sekuu.com:portfolio",
+    "logoUrl": "https://nathantchinda.sekuu.com/favicon.svg",
+    "documentationUrl": "https://nathantchinda.sekuu.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:nathantchinda.sekuu.com:catalog",
+      "displayName": "Nathan Tchinda — Portfolio AI catalog",
+      "type": "application/ai-catalog+json",
+      "url": "https://nathantchinda.sekuu.com/.well-known/ai-catalog.json",
+      "description": "AI catalog for the portfolio of Nathan Tchinda, an independent fullstack developer based in Cameroon building SaaS platforms, fintech and EdTech products, business websites, applied AI tools, automation workflows and mobile/PWA applications.",
+      "representativeQueries": [
+        "fullstack developer in Cameroon",
+        "SaaS developer React Laravel Node",
+        "freelance fintech web developer",
+        "developer for AI and automation projects"
+      ],
+      "tags": ["portfolio", "fullstack", "developer", "SaaS", "fintech", "AI", "automation", "Cameroon"]
+    }
+  ]
+}

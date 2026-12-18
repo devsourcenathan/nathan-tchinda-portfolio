@@ -14,6 +14,7 @@ export const profile = {
   whatsapp: "https://wa.me/237659497828",
   location: "Cameroon · Working worldwide",
   availability: "Available for selected projects",
+  cv: "/cv-nathan-tchinda.pdf",
   /**
    * Add your real profile URLs here (GitHub, LinkedIn, etc.).
    * They are automatically added to the JSON-LD `sameAs` property and must be absolute URLs.
@@ -23,7 +24,7 @@ export const profile = {
       label: "Github", url: "https://github.com/devsourcenathan"
     },
     {
-      label: "LinkedIn", url: ""
+      label: "LinkedIn", url: "https://www.linkedin.com/in/nathantchinda"
     },
     {
       label: "Twitter (X)", url: ""
@@ -36,14 +37,10 @@ export interface ProjectFeature {
   text: Localized;
 }
 
-export interface ProjectPreview {
-  domain: string;
-  accent: string;
-  headline: Localized;
-  badge: Localized;
-  nav: Localized[];
-  stats: { label: Localized; value: string }[];
-  cards: { title: Localized; meta: Localized }[];
+export interface ProjectScreenshot {
+  src: string;
+  small: string;
+  alt: Localized;
 }
 
 export interface Project {
@@ -56,16 +53,19 @@ export interface Project {
   year: string;
   tags: string[];
   url: string;
-  /** Some sites block being embedded in an iframe (X-Frame-Options / CSP). */
-  embeddable: boolean;
   accent: string;
   symbol: string;
+  /** Real screenshot of the live landing page (WebP, 960×600). */
+  cover: string;
+  coverSmall: string;
+  ogImage: string;
+  /** Real screenshots shown on the project page. */
+  screenshots: ProjectScreenshot[];
   features: ProjectFeature[];
-  preview: ProjectPreview;
 }
 
 export const projects: Project[] = [
-    {
+  {
     id: "events",
     name: "Sekuu Events",
     type: {
@@ -87,9 +87,37 @@ export const projects: Project[] = [
     year: "2024",
     tags: ["React", "Hono", "Cloudflare", "SaaS"],
     url: "https://events.sekuu.com/",
-    embeddable: false,
     accent: "from-violet-300/20 via-fuchsia-500/5 to-transparent",
     symbol: "E",
+    cover: "/projects/events/cover.webp",
+    coverSmall: "/projects/events/cover-sm.webp",
+    ogImage: "/projects/events/og.jpg",
+    screenshots: [
+      {
+        src: "/projects/events/01.webp",
+        small: "/projects/events/01-sm.webp",
+        alt: {
+          fr: "Capture de la page d'accueil de Sekuu Events : « Votre mariage ou anniversaire, de l'invitation à l'entrée en salle »",
+          en: "Screenshot of the Sekuu Events landing page: event websites for weddings and celebrations"
+        }
+      },
+      {
+        src: "/projects/events/02.webp",
+        small: "/projects/events/02-sm.webp",
+        alt: {
+          fr: "Capture de la section réponses de Sekuu Events : plusieurs moments, une seule invitation",
+          en: "Screenshot of Sekuu Events' RSVP section: multiple moments, a single invitation"
+        }
+      },
+      {
+        src: "/projects/events/03.webp",
+        small: "/projects/events/03-sm.webp",
+        alt: {
+          fr: "Capture de la section invitations WhatsApp de Sekuu Events avec aperçu mobile",
+          en: "Screenshot of Sekuu Events' WhatsApp invitations section with a mobile preview"
+        }
+      }
+    ],
     features: [
       {
         title: { fr: "Pages événement dédiées", en: "Dedicated event pages" },
@@ -112,40 +140,9 @@ export const projects: Project[] = [
           en: "A clear, elegant interface accessible on mobile and desktop."
         }
       }
-    ],
-    preview: {
-      domain: "events.sekuu.com",
-      accent: "#c084fc",
-      headline: { fr: "Mariage de Sarah & David", en: "Sarah & David's wedding" },
-      badge: { fr: "Événement", en: "Event" },
-      nav: [
-        { fr: "Accueil", en: "Home" },
-        { fr: "Programme", en: "Schedule" },
-        { fr: "RSVP", en: "RSVP" },
-        { fr: "Invités", en: "Guests" }
-      ],
-      stats: [
-        { label: { fr: "Invités", en: "Guests" }, value: "120" },
-        { label: { fr: "Confirmés", en: "Confirmed" }, value: "86" },
-        { label: { fr: "Jours restants", en: "Days left" }, value: "24" }
-      ],
-      cards: [
-        {
-          title: { fr: "Cérémonie", en: "Ceremony" },
-          meta: { fr: "15 juin · 16:00", en: "June 15 · 4:00 PM" }
-        },
-        {
-          title: { fr: "Réception", en: "Reception" },
-          meta: { fr: "Salle Horizon", en: "Horizon Hall" }
-        },
-        {
-          title: { fr: "Réponses RSVP", en: "RSVP responses" },
-          meta: { fr: "86 invités confirmés", en: "86 guests confirmed" }
-        }
-      ]
-    }
+    ]
   },
-    {
+  {
     id: "neftya",
     name: "Neftya",
     type: {
@@ -167,9 +164,37 @@ export const projects: Project[] = [
     year: "2025",
     tags: ["React", "ThreeJs", "3D", "AI", "SaaS"],
     url: "https://neftya.sekuu.com/",
-    embeddable: true,
     accent: "from-lime-300/20 via-emerald-400/5 to-transparent",
     symbol: "N",
+    cover: "/projects/neftya/cover.webp",
+    coverSmall: "/projects/neftya/cover-sm.webp",
+    ogImage: "/projects/neftya/og.jpg",
+    screenshots: [
+      {
+        src: "/projects/neftya/01.webp",
+        small: "/projects/neftya/01-sm.webp",
+        alt: {
+          fr: "Capture de la page d'accueil de Neftya : « De l'inspiration au plan de fabrication, sans modélisation 3D »",
+          en: "Screenshot of the Neftya landing page: from inspiration to a manufacturing plan without 3D modelling"
+        }
+      },
+      {
+        src: "/projects/neftya/02.webp",
+        small: "/projects/neftya/02-sm.webp",
+        alt: {
+          fr: "Capture des 4 étapes Neftya : inspiration, conception 2D/3D, optimisation et débit, devis et exports",
+          en: "Screenshot of Neftya's 4 steps: inspiration, 2D/3D design, optimisation and cutting, quotes and exports"
+        }
+      },
+      {
+        src: "/projects/neftya/03.webp",
+        small: "/projects/neftya/03-sm.webp",
+        alt: {
+          fr: "Capture des publics cibles de Neftya : menuisiers et artisans, particuliers et ateliers de fabrication",
+          en: "Screenshot of Neftya's target audiences: carpenters and craftsmen, DIY users and manufacturing workshops"
+        }
+      }
+    ],
     features: [
       {
         title: { fr: "Conception 2D & 3D", en: "2D & 3D design" },
@@ -192,38 +217,7 @@ export const projects: Project[] = [
           en: "Turn a short idea description into a structured first draft."
         }
       }
-    ],
-    preview: {
-      domain: "neftya.sekuu.com",
-      accent: "#c7f36b",
-      headline: { fr: "Nouveau projet — Table basse", en: "New project — Coffee table" },
-      badge: { fr: "Design 3D", en: "3D design" },
-      nav: [
-        { fr: "Projets", en: "Projects" },
-        { fr: "Nouveau design", en: "New design" },
-        { fr: "Bibliothèque", en: "Library" },
-        { fr: "Exports", en: "Exports" }
-      ],
-      stats: [
-        { label: { fr: "Vues 2D", en: "2D views" }, value: "4" },
-        { label: { fr: "Vues 3D", en: "3D views" }, value: "2" },
-        { label: { fr: "Plans prêts", en: "Plans ready" }, value: "Oui" }
-      ],
-      cards: [
-        {
-          title: { fr: "Table basse Oslo", en: "Oslo coffee table" },
-          meta: { fr: "Structure chêne · Vue 3D prête", en: "Oak frame · 3D view ready" }
-        },
-        {
-          title: { fr: "Étagère modulaire", en: "Modular shelf" },
-          meta: { fr: "Plan de coupe · 4 pages", en: "Cut plan · 4 pages" }
-        },
-        {
-          title: { fr: "Export atelier", en: "Workshop export" },
-          meta: { fr: "PDF prêt à imprimer", en: "Print-ready PDF" }
-        }
-      ]
-    }
+    ]
   },
   {
     id: "lakio",
@@ -247,9 +241,37 @@ export const projects: Project[] = [
     year: "2025",
     tags: ["React", "Nest", "TypeScript", "PWA", "Offline-first", "SaaS"],
     url: "https://lakio.bessics.com",
-    embeddable: true,
     accent: "from-green-300/20 via-emerald-500/5 to-transparent",
     symbol: "L",
+    cover: "/projects/lakio/cover.webp",
+    coverSmall: "/projects/lakio/cover-sm.webp",
+    ogImage: "/projects/lakio/og.jpg",
+    screenshots: [
+      {
+        src: "/projects/lakio/01.webp",
+        small: "/projects/lakio/01-sm.webp",
+        alt: {
+          fr: "Capture de la page d'accueil de Lakio : « Gérez votre commerce simplement »",
+          en: "Screenshot of the Lakio landing page: manage your business simply"
+        }
+      },
+      {
+        src: "/projects/lakio/02.webp",
+        small: "/projects/lakio/02-sm.webp",
+        alt: {
+          fr: "Capture de la section fonctionnalités de Lakio : rôles, multi-boutiques, stock, ventes, abonnements et fournisseurs",
+          en: "Screenshot of Lakio's features section: roles, multi-store, inventory, sales, subscriptions and suppliers"
+        }
+      },
+      {
+        src: "/projects/lakio/03.webp",
+        small: "/projects/lakio/03-sm.webp",
+        alt: {
+          fr: "Capture de la section rôles et permissions de Lakio : propriétaire, gérant et vendeur",
+          en: "Screenshot of Lakio's roles and permissions section: owner, manager and seller"
+        }
+      }
+    ],
     features: [
       {
         title: { fr: "Stock & catalogue", en: "Inventory & catalogue" },
@@ -279,39 +301,7 @@ export const projects: Project[] = [
           en: "Keep selling without internet and assign role-based permissions (owner, manager, seller)."
         }
       }
-    ],
-    preview: {
-      domain: "lakio.bessics.com",
-      accent: "#a3e635",
-      headline: { fr: "Tableau de bord — Boutique principale", en: "Dashboard — Main store" },
-      badge: { fr: "Hors-ligne ✓", en: "Offline ✓" },
-      nav: [
-        { fr: "Tableau de bord", en: "Dashboard" },
-        { fr: "Stock", en: "Inventory" },
-        { fr: "Ventes", en: "Sales" },
-        { fr: "Clients", en: "Customers" },
-        { fr: "Rapports", en: "Reports" }
-      ],
-      stats: [
-        { label: { fr: "Ventes du jour", en: "Today's sales" }, value: "1,2 M FCFA" },
-        { label: { fr: "Produits", en: "Products" }, value: "184" },
-        { label: { fr: "Alertes stock", en: "Stock alerts" }, value: "3" }
-      ],
-      cards: [
-        {
-          title: { fr: "Vente #1042 — Caisse", en: "Sale #1042 — Checkout" },
-          meta: { fr: "Payée · Reçu envoyé", en: "Paid · Receipt sent" }
-        },
-        {
-          title: { fr: "Stock faible", en: "Low stock" },
-          meta: { fr: "12 produits à réapprovisionner", en: "12 products to restock" }
-        },
-        {
-          title: { fr: "Meilleur produit", en: "Top product" },
-          meta: { fr: "Chaise Oslo · 24 ventes", en: "Oslo chair · 24 sales" }
-        }
-      ]
-    }
+    ]
   },
   {
     id: "transfergratis",
@@ -333,11 +323,23 @@ export const projects: Project[] = [
       en: "Web development & fintech platform"
     },
     year: "2024 — 2026",
-    tags: ["Next.js", "Lravel", "Fintech", "i18n", "SEO", "Paiements"],
+    tags: ["Next.js", "Laravel", "Fintech", "i18n", "SEO", "Paiements"],
     url: "https://transfergratis.com",
-    embeddable: true,
     accent: "from-sky-300/20 via-blue-500/5 to-transparent",
     symbol: "T",
+    cover: "/projects/transfergratis/cover.webp",
+    coverSmall: "/projects/transfergratis/cover-sm.webp",
+    ogImage: "/projects/transfergratis/og.jpg",
+    screenshots: [
+      {
+        src: "/projects/transfergratis/01.webp",
+        small: "/projects/transfergratis/01-sm.webp",
+        alt: {
+          fr: "Capture de la page d'accueil de Transfergratis : transfert d'argent instantané vers l'Afrique sans frais, avec simulateur CAD vers XAF",
+          en: "Screenshot of the Transfergratis landing page: instant zero-fee money transfers to Africa with a CAD to XAF calculator"
+        }
+      }
+    ],
     features: [
       {
         title: { fr: "Transferts sans frais", en: "Zero-fee transfers" },
@@ -367,38 +369,7 @@ export const projects: Project[] = [
           en: "FR/EN internationalised architecture, country pages, blog and structured metadata for search engines."
         }
       }
-    ],
-    preview: {
-      domain: "transfergratis.com",
-      accent: "#38bdf8",
-      headline: { fr: "Envoyer de l'argent", en: "Send money" },
-      badge: { fr: "Zéro frais", en: "Zero fees" },
-      nav: [
-        { fr: "Envoyer", en: "Send" },
-        { fr: "Demander", en: "Request" },
-        { fr: "Transferts", en: "Transfers" },
-        { fr: "Taux de change", en: "Exchange rates" }
-      ],
-      stats: [
-        { label: { fr: "Pays desservis", en: "Countries served" }, value: "12" },
-        { label: { fr: "Frais de transfert", en: "Transfer fees" }, value: "0 $" },
-        { label: { fr: "Délai moyen", en: "Average delivery" }, value: "2–3 min" }
-      ],
-      cards: [
-        {
-          title: { fr: "Canada → Cameroun", en: "Canada → Cameroon" },
-          meta: { fr: "MTN MoMo · Orange Money", en: "MTN MoMo · Orange Money" }
-        },
-        {
-          title: { fr: "Canada → Côte d'Ivoire", en: "Canada → Ivory Coast" },
-          meta: { fr: "Mobile money · Banque", en: "Mobile money · Bank" }
-        },
-        {
-          title: { fr: "Taux en direct", en: "Live exchange rate" },
-          meta: { fr: "Mis à jour en temps réel", en: "Updated in real time" }
-        }
-      ]
-    }
+    ]
   },
   {
     id: "chukkchi",
@@ -422,9 +393,37 @@ export const projects: Project[] = [
     year: "2025",
     tags: ["React", "PWA", "Offline-first", "SaaS"],
     url: "https://chukchi.sekuu.com",
-    embeddable: true,
     accent: "from-teal-300/20 via-teal-500/5 to-transparent",
     symbol: "C",
+    cover: "/projects/chukkchi/cover.webp",
+    coverSmall: "/projects/chukkchi/cover-sm.webp",
+    ogImage: "/projects/chukkchi/og.jpg",
+    screenshots: [
+      {
+        src: "/projects/chukkchi/01.webp",
+        small: "/projects/chukkchi/01-sm.webp",
+        alt: {
+          fr: "Capture de la page d'accueil de Chukkchi : « La tontine réinventée », avec aperçu des cotisations en temps réel",
+          en: "Screenshot of the Chukkchi landing page: reinventing tontine savings groups, with a real-time contributions preview"
+        }
+      },
+      {
+        src: "/projects/chukkchi/02.webp",
+        small: "/projects/chukkchi/02-sm.webp",
+        alt: {
+          fr: "Capture de la section fonctionnalités de Chukkchi : gestion simplifiée, suivi en temps réel et sécurité renforcée",
+          en: "Screenshot of Chukkchi's features section: simplified management, real-time tracking and enhanced security"
+        }
+      },
+      {
+        src: "/projects/chukkchi/03.webp",
+        small: "/projects/chukkchi/03-sm.webp",
+        alt: {
+          fr: "Capture du parcours en 4 étapes de Chukkchi : créer, suivre les contributions, gérer les versements, contrôler",
+          en: "Screenshot of Chukkchi's 4-step workflow: create, track contributions, manage payouts, stay in control"
+        }
+      }
+    ],
     features: [
       {
         title: { fr: "Tontines & membres", en: "Tontines & members" },
@@ -454,41 +453,8 @@ export const projects: Project[] = [
           en: "Installable PWA, offline sync and contribution exports to PDF or Excel."
         }
       }
-    ],
-    preview: {
-      domain: "chukchi.sekuu.com",
-      accent: "#2dd4bf",
-      headline: { fr: "Tontine des mamans — Yaoundé", en: "Community tontine — Yaoundé" },
-      badge: { fr: "Sync hors-ligne", en: "Offline sync" },
-      nav: [
-        { fr: "Tontines", en: "Tontines" },
-        { fr: "Cotisations", en: "Contributions" },
-        { fr: "Versements", en: "Payouts" },
-        { fr: "Membres", en: "Members" },
-        { fr: "Profil", en: "Profile" }
-      ],
-      stats: [
-        { label: { fr: "Membres", en: "Members" }, value: "12" },
-        { label: { fr: "Cotisation", en: "Contribution" }, value: "25 000 FCFA" },
-        { label: { fr: "Prochain tour", en: "Next payout" }, value: "Awa N." }
-      ],
-      cards: [
-        {
-          title: { fr: "Cotisations du mois", en: "This month's contributions" },
-          meta: { fr: "10 / 12 membres à jour", en: "10 / 12 members up to date" }
-        },
-        {
-          title: { fr: "Bénéficiaire du tour", en: "Current beneficiary" },
-          meta: { fr: "Awa N. · Versement programmé", en: "Awa N. · Payout scheduled" }
-        },
-        {
-          title: { fr: "Exporter le registre", en: "Export register" },
-          meta: { fr: "PDF · Excel", en: "PDF · Excel" }
-        }
-      ]
-    }
+    ]
   },
-
   {
     id: "sekuu",
     name: "Sekuu",
@@ -511,9 +477,37 @@ export const projects: Project[] = [
     year: "2024",
     tags: ["React", "Laravel", "EdTech", "Paiements"],
     url: "https://sekuu.com/",
-    embeddable: true,
     accent: "from-sky-300/20 via-blue-500/5 to-transparent",
     symbol: "S",
+    cover: "/projects/sekuu/cover.webp",
+    coverSmall: "/projects/sekuu/cover-sm.webp",
+    ogImage: "/projects/sekuu/og.jpg",
+    screenshots: [
+      {
+        src: "/projects/sekuu/01.webp",
+        small: "/projects/sekuu/01-sm.webp",
+        alt: {
+          fr: "Capture de la page d'accueil de Sekuu : « Partagez votre savoir au monde », avec aperçu du tableau de bord formateur",
+          en: "Screenshot of the Sekuu landing page: share your knowledge with the world, with an instructor dashboard preview"
+        }
+      },
+      {
+        src: "/projects/sekuu/02.webp",
+        small: "/projects/sekuu/02-sm.webp",
+        alt: {
+          fr: "Capture de la section formateurs Sekuu : studio de création, monétisation flexible et audience africaine",
+          en: "Screenshot of Sekuu's instructors section: creation studio, flexible monetisation and African audience"
+        }
+      },
+      {
+        src: "/projects/sekuu/03.webp",
+        small: "/projects/sekuu/03-sm.webp",
+        alt: {
+          fr: "Capture du détail des fonctionnalités Sekuu : création de formations et live, monétisation et gestion des étudiants",
+          en: "Screenshot of Sekuu's feature detail: course and live creation, monetisation and student management"
+        }
+      }
+    ],
     features: [
       {
         title: { fr: "Parcours structurés", en: "Structured courses" },
@@ -536,105 +530,157 @@ export const projects: Project[] = [
           en: "User management, enrolments and online payments in one place."
         }
       }
-    ],
-    preview: {
-      domain: "sekuu.com",
-      accent: "#60a5fa",
-      headline: { fr: "Mon espace apprenant", en: "My learning space" },
-      badge: { fr: "Apprentissage", en: "Learning" },
-      nav: [
-        { fr: "Catalogue", en: "Catalogue" },
-        { fr: "Mes cours", en: "My courses" },
-        { fr: "Progression", en: "Progress" },
-        { fr: "Certificats", en: "Certificates" }
-      ],
-      stats: [
-        { label: { fr: "Cours suivis", en: "Courses" }, value: "6" },
-        { label: { fr: "Heures", en: "Hours" }, value: "18 h" },
-        { label: { fr: "Progression", en: "Progress" }, value: "72 %" }
-      ],
-      cards: [
-        {
-          title: { fr: "Développement web", en: "Web development" },
-          meta: { fr: "Module 4 / 8", en: "Module 4 / 8" }
-        },
-        {
-          title: { fr: "Design d'interface", en: "Interface design" },
-          meta: { fr: "Module 2 / 6", en: "Module 2 / 6" }
-        },
-        {
-          title: { fr: "Projet final", en: "Final project" },
-          meta: { fr: "En cours", en: "In progress" }
-        }
-      ]
-    }
-  },
-
-];
-
-export const services: {
-  number: string;
-  title: Localized;
-  description: Localized;
-  items: Localized[];
-}[] = [
-  {
-    number: "01",
-    title: { fr: "Développement web", en: "Web development" },
-    description: {
-      fr: "Des sites et applications web modernes et responsives, pensés autour de vos objectifs business.",
-      en: "Modern, responsive websites and web applications designed around your business goals."
-    },
-    items: [
-      { fr: "Sites vitrines", en: "Business websites" },
-      { fr: "Applications web", en: "Web applications" },
-      { fr: "Ingénierie frontend", en: "Frontend engineering" }
-    ]
-  },
-  {
-    number: "02",
-    title: { fr: "Produits SaaS", en: "SaaS & product development" },
-    description: {
-      fr: "De l'idée produit à une application fiable que vos utilisateurs peuvent réellement utiliser au quotidien.",
-      en: "From a clear product idea to a reliable application your users can actually work with."
-    },
-    items: [
-      { fr: "Développement de MVP", en: "MVP development" },
-      { fr: "Dashboards & plateformes", en: "Dashboards & platforms" },
-      { fr: "Intégrations API", en: "API integrations" }
-    ]
-  },
-  {
-    number: "03",
-    title: { fr: "Automatisation & intégrations", en: "Automation & integrations" },
-    description: {
-      fr: "Connectez vos outils, éliminez les tâches répétitives et fluidifiez vos opérations quotidiennes.",
-      en: "Connect your tools, remove repetitive tasks and make everyday operations smoother."
-    },
-    items: [
-      { fr: "Automatisation des workflows", en: "Workflow automation" },
-      { fr: "Intégrations tierces", en: "Third-party integrations" },
-      { fr: "Notifications & reporting", en: "Notifications & reporting" }
-    ]
-  },
-  {
-    number: "04",
-    title: { fr: "Support technique", en: "Technical support" },
-    description: {
-      fr: "Un accompagnement technique concret pour améliorer, maintenir et faire évoluer votre produit existant.",
-      en: "Practical engineering support to improve, maintain and ship your existing product."
-    },
-    items: [
-      { fr: "Correction de bugs", en: "Bug fixing" },
-      { fr: "Optimisation des performances", en: "Performance improvements" },
-      { fr: "Déploiement & maintenance", en: "Deployment & maintenance" }
     ]
   }
 ];
 
-export const skills = [
-  { label: "Frontend", values: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
-  { label: "Backend", values: ["Laravel", "NestJS", "Node.js", "REST APIs"] },
-  { label: "Mobile", values: ["Flutter", "Dart", "React Native"] },
-  { label: "Infrastructure", values: ["Cloudflare", "Docker", "PostgreSQL", "CI/CD"] }
+export type ServiceIconKey = "code" | "layers" | "bot" | "workflow" | "smartphone" | "cloud";
+
+export interface Service {
+  number: string;
+  icon: ServiceIconKey;
+  title: Localized;
+  description: Localized;
+  items: Localized[];
+}
+
+export const services: Service[] = [
+  {
+    number: "01",
+    icon: "code",
+    title: { fr: "Développement web & applications", en: "Web development & applications" },
+    description: {
+      fr: "Sites vitrines, applications web et portails sur mesure : rapides, accessibles et pensés pour convertir.",
+      en: "Business websites, web applications and custom portals that are fast, accessible and built to convert."
+    },
+    items: [
+      { fr: "Sites & landing pages", en: "Websites & landing pages" },
+      { fr: "Applications React / Next.js", en: "React / Next.js applications" },
+      { fr: "API & backends Node, NestJS, Laravel", en: "Node, NestJS & Laravel APIs" },
+      { fr: "Refonte & migration", en: "Redesign & migration" }
+    ]
+  },
+  {
+    number: "02",
+    icon: "layers",
+    title: { fr: "Produits SaaS & MVP", en: "SaaS & MVP products" },
+    description: {
+      fr: "De l'idée au produit lancé : architecture multi-tenant, authentification, facturation et tableaux de bord.",
+      en: "From idea to launched product: multi-tenant architecture, authentication, billing and dashboards."
+    },
+    items: [
+      { fr: "MVP en 4 à 8 semaines", en: "MVP in 4 to 8 weeks" },
+      { fr: "Espaces clients & dashboards", en: "Customer portals & dashboards" },
+      { fr: "Authentification & rôles", en: "Authentication & roles" },
+      { fr: "Abonnements & facturation", en: "Subscriptions & billing" }
+    ]
+  },
+  {
+    number: "03",
+    icon: "bot",
+    title: { fr: "IA appliquée & agents LLM", en: "Applied AI & LLM agents" },
+    description: {
+      fr: "Intégrez l'IA là où elle crée vraiment de la valeur : assistants métiers, recherche augmentée (RAG), extraction et génération de contenu.",
+      en: "Bring AI where it creates real value: business assistants, retrieval-augmented generation (RAG), data extraction and content generation."
+    },
+    items: [
+      { fr: "Chatbots & assistants métiers", en: "Chatbots & business assistants" },
+      { fr: "RAG sur vos documents", en: "RAG on your documents" },
+      { fr: "Intégration OpenAI / Claude", en: "OpenAI / Claude integration" },
+      { fr: "Garde-fous & évaluation", en: "Guardrails & evaluation" }
+    ]
+  },
+  {
+    number: "04",
+    icon: "workflow",
+    title: { fr: "Automatisation & intégrations", en: "Automation & integrations" },
+    description: {
+      fr: "Connectez vos outils et supprimez les tâches répétitives : devis, factures, CRM, e-mails, notifications et rapports.",
+      en: "Connect your tools and remove repetitive work: quotes, invoices, CRM, emails, notifications and reports."
+    },
+    items: [
+      { fr: "Workflows n8n, Make & webhooks", en: "n8n, Make & webhook workflows" },
+      { fr: "Intégrations API & paiements", en: "API & payment integrations" },
+      { fr: "Notifications & reporting", en: "Notifications & reporting" },
+      { fr: "Synchronisation de données", en: "Data synchronisation" }
+    ]
+  },
+  {
+    number: "05",
+    icon: "smartphone",
+    title: { fr: "Applications mobiles & PWA", en: "Mobile apps & PWA" },
+    description: {
+      fr: "Des applications installables, rapides et utilisables hors-ligne, pour iOS, Android et le web.",
+      en: "Installable, fast and offline-capable applications for iOS, Android and the web."
+    },
+    items: [
+      { fr: "Flutter & React Native", en: "Flutter & React Native" },
+      { fr: "PWA offline-first", en: "Offline-first PWA" },
+      { fr: "Notifications push", en: "Push notifications" },
+      { fr: "Mise en ligne App Store / Play Store", en: "App Store / Play Store release" }
+    ]
+  },
+  {
+    number: "06",
+    icon: "cloud",
+    title: { fr: "Cloud, DevOps & sécurité", en: "Cloud, DevOps & security" },
+    description: {
+      fr: "Déploiement fiable, supervision et sécurisation de votre plateforme, avec des coûts maîtrisés.",
+      en: "Reliable deployment, monitoring and security for your platform, with controlled infrastructure costs."
+    },
+    items: [
+      { fr: "Cloudflare, AWS & Docker", en: "Cloudflare, AWS & Docker" },
+      { fr: "CI/CD & tests automatisés", en: "CI/CD & automated tests" },
+      { fr: "Sécurité, sauvegardes & conformité", en: "Security, backups & compliance" },
+      { fr: "Monitoring & performances", en: "Monitoring & performance" }
+    ]
+  }
+];
+
+export type SkillIconKey = "layout" | "server" | "smartphone" | "cloud" | "bot" | "compass";
+
+export interface SkillGroup {
+  icon: SkillIconKey;
+  label: Localized;
+  summary: Localized;
+  values: string[];
+}
+
+export const skills: SkillGroup[] = [
+  {
+    icon: "layout",
+    label: { fr: "Frontend", en: "Frontend" },
+    summary: { fr: "Interfaces rapides, accessibles et maintenables.", en: "Fast, accessible and maintainable interfaces." },
+    values: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite"]
+  },
+  {
+    icon: "server",
+    label: { fr: "Backend & données", en: "Backend & data" },
+    summary: { fr: "API robustes, modèles de données clairs et logique métier fiable.", en: "Robust APIs, clear data models and reliable business logic." },
+    values: ["Node.js", "NestJS", "Laravel", "PostgreSQL", "REST & GraphQL", "Redis"]
+  },
+  {
+    icon: "smartphone",
+    label: { fr: "Mobile & PWA", en: "Mobile & PWA" },
+    summary: { fr: "Des apps installables qui fonctionnent même hors-ligne.", en: "Installable apps that keep working offline." },
+    values: ["Flutter", "Dart", "React Native", "PWA offline-first", "Firebase"]
+  },
+  {
+    icon: "cloud",
+    label: { fr: "Cloud & DevOps", en: "Cloud & DevOps" },
+    summary: { fr: "Déploiements rapides, supervisés et sécurisés.", en: "Fast, monitored and secure deployments." },
+    values: ["Cloudflare", "AWS", "Docker", "GitHub Actions", "CI/CD", "Linux"]
+  },
+  {
+    icon: "bot",
+    label: { fr: "IA & automatisation", en: "AI & automation" },
+    summary: { fr: "Des workflows intelligents branchés sur vos outils.", en: "Smart workflows connected to your tools." },
+    values: ["OpenAI", "Claude", "RAG", "n8n", "Make", "Webhooks"]
+  },
+  {
+    icon: "compass",
+    label: { fr: "Produit & architecture", en: "Product & architecture" },
+    summary: { fr: "Du cadrage au lancement, des choix techniques qui durent.", en: "From scoping to launch, technical choices that last." },
+    values: ["Figma", "UX/UI", "Architecture logicielle", "SEO technique", "Revue de code"]
+  }
 ];

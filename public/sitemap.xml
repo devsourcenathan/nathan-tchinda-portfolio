@@ -19,6 +19,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/" />
   </url>
   <url>
+    <loc>https://nathantchinda.sekuu.com/projets/events/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/events/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/events/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/events/" />
+  </url>
+  <url>
+    <loc>https://nathantchinda.sekuu.com/en/projects/events/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/events/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/events/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/events/" />
+  </url>
+  <url>
+    <loc>https://nathantchinda.sekuu.com/projets/neftya/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/neftya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/neftya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/neftya/" />
+  </url>
+  <url>
+    <loc>https://nathantchinda.sekuu.com/en/projects/neftya/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/neftya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/neftya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/neftya/" />
+  </url>
+  <url>
     <loc>https://nathantchinda.sekuu.com/projets/lakio/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -73,24 +109,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/chukkchi/" />
   </url>
   <url>
-    <loc>https://nathantchinda.sekuu.com/projets/neftya/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/neftya/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/neftya/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/neftya/" />
-  </url>
-  <url>
-    <loc>https://nathantchinda.sekuu.com/en/projects/neftya/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/neftya/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/neftya/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/neftya/" />
-  </url>
-  <url>
     <loc>https://nathantchinda.sekuu.com/projets/sekuu/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -107,23 +125,5 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/sekuu/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/sekuu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/sekuu/" />
-  </url>
-  <url>
-    <loc>https://nathantchinda.sekuu.com/projets/events/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/events/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/events/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/events/" />
-  </url>
-  <url>
-    <loc>https://nathantchinda.sekuu.com/en/projects/events/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/projets/events/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/events/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/events/" />
   </url>
 </urlset>

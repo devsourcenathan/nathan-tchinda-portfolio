@@ -1,0 +1,44 @@
+# Nathan Tchinda — Fullstack Developer & SaaS Builder
+
+> Nathan Tchinda is an independent fullstack developer based in Cameroon, working remotely with clients worldwide. He designs and builds SaaS platforms, fintech and EdTech products, business websites, applied AI tools, automation workflows and mobile/PWA applications.
+
+## Profile
+
+- Name: Nathan Tchinda
+- Role: Fullstack Developer (Développeur Fullstack)
+- Location: Cameroon, working worldwide (remote)
+- Languages: French, English
+- Availability: available for selected projects
+- Email: tngislain@gmail.com
+- Phone / WhatsApp: +237 659 497 828 (https://wa.me/237659497828)
+- Portfolio: https://nathantchinda.sekuu.com/
+- English version: https://nathantchinda.sekuu.com/en/
+- CV (PDF): https://nathantchinda.sekuu.com/cv-nathan-tchinda.pdf
+- GitHub: https://github.com/devsourcenathan
+- LinkedIn: https://www.linkedin.com/in/nathantchinda
+
+## Services
+
+- Web development & applications: business websites, React/Next.js web apps, Node/NestJS/Laravel APIs, redesign and migration.
+- SaaS & MVP products: multi-tenant architecture, customer portals, dashboards, authentication and roles, subscriptions and billing.
+- Applied AI & LLM agents: business chatbots and assistants, retrieval-augmented generation (RAG) on private documents, OpenAI and Claude integrations, guardrails and evaluation.
+- Automation & integrations: n8n, Make and webhook workflows, API and payment integrations, notifications, reporting and data synchronisation.
+- Mobile apps & PWA: Flutter, React Native, offline-first progressive web apps, push notifications, App Store and Play Store releases.
+- Cloud, DevOps & security: Cloudflare, AWS, Docker, CI/CD and automated tests, security, backups, compliance, monitoring and performance.
+
+## Projects
+
+- [Lakio](https://nathantchinda.sekuu.com/projets/lakio/): SaaS for inventory, sales, customers and subscriptions — multi-store, team roles and offline-first PWA. Live site: https://lakio.bessics.com
+- [Transfergratis](https://nathantchinda.sekuu.com/projets/transfergratis/): regulated fintech platform for zero-fee money transfers from Canada to 12 African countries (mobile money and bank deposit). Live site: https://transfergratis.com
+- [Chukkchi](https://nathantchinda.sekuu.com/projets/chukkchi/): PWA digitising tontine savings groups — members, contributions, payouts, penalties, offline sync and PDF/Excel exports. Live site: https://chukchi.sekuu.com
+- [Neftya](https://nathantchinda.sekuu.com/projets/neftya/): SaaS turning furniture ideas into 2D/3D designs, cutting plans and production-ready quotes with AI assistance. Live site: https://neftya.sekuu.com/
+- [Sekuu](https://nathantchinda.sekuu.com/projets/sekuu/): EdTech platform connecting students, instructors and administrators with courses, live sessions and online payments. Live site: https://sekuu.com/
+- [Sekuu Events](https://nathantchinda.sekuu.com/projets/events/): event website platform for weddings and celebrations — dedicated pages, schedule, WhatsApp invitations and RSVP. Live site: https://events.sekuu.com/
+
+## Stack
+
+React, Next.js, TypeScript, Tailwind CSS, Vite, Node.js, NestJS, Laravel, PostgreSQL, REST & GraphQL, Redis, Flutter, Dart, React Native, PWA, Cloudflare, AWS, Docker, GitHub Actions, OpenAI, Claude, RAG, n8n, Make, Figma.
+
+## How to start a project
+
+Email tngislain@gmail.com, message +237 659 497 828 on WhatsApp, or use the contact form at https://nathantchinda.sekuu.com/#contact. Replies usually arrive within 24–48 business hours.

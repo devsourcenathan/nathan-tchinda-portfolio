@@ -46,9 +46,13 @@ function renderHead(templateHtml, seo) {
   html = setMeta(html, "property", "og:locale", seo.ogLocale);
   html = setMeta(html, "property", "og:locale:alternate", seo.ogLocaleAlternate);
   html = setMeta(html, "property", "og:image", seo.ogImage);
+  html = setMeta(html, "property", "og:image:width", "1200");
+  html = setMeta(html, "property", "og:image:height", "630");
+  html = setMeta(html, "property", "og:image:alt", seo.ogImageAlt);
   html = setMeta(html, "name", "twitter:title", seo.title);
   html = setMeta(html, "name", "twitter:description", seo.description);
   html = setMeta(html, "name", "twitter:image", seo.ogImage);
+  html = setMeta(html, "name", "twitter:image:alt", seo.ogImageAlt);
 
   if (seo.canonical) {
     html = setMeta(html, "property", "og:url", seo.canonical);
@@ -86,6 +90,12 @@ function renderHead(templateHtml, seo) {
 function pageHtml(templateHtml, routePath) {
   const { html, seo } = render(routePath);
   let output = renderHead(templateHtml, seo);
+  if (routePath === "/" || routePath === "/en/") {
+    output = output.replace(
+      "</head>",
+      '    <link rel="preload" as="image" type="image/webp" href="/profil-640.webp" imagesrcset="/profil-640.webp 640w, /profil-1000.webp 1000w" imagesizes="(max-width: 480px) 82vw, (max-width: 980px) 74vw, 340px" fetchpriority="high" />\n  </head>'
+    );
+  }
   output = output.replace(
     '<div id="root"></div>',
     () => `<div id="root">${html}</div>`

@@ -26,10 +26,10 @@ function App({ route }: { route: Route }) {
   const project = projectIndex >= 0 ? projects[projectIndex] : null;
 
   return (
-    <div className="min-h-screen overflow-hidden bg-ink text-white">
-      <div className="pointer-events-none fixed inset-0 z-0 grid-noise opacity-[0.035]" />
+    <div id="top" className="min-h-screen bg-ink text-white">
+      <a href="#main-content" className="skip-link">{t.skip}</a>
       <SiteHeader route={route} t={t} />
-      <main id="top" className="relative z-10">
+      <main id="main-content" className="relative z-10">
         {route.kind === "home" && <HomePage language={language} t={t} />}
 
         {route.kind === "project" && project && (
@@ -42,15 +42,15 @@ function App({ route }: { route: Route }) {
         )}
 
         {route.kind === "notFound" && (
-          <section className="not-found container-shell">
+          <section className="not-found container-shell" aria-labelledby="not-found-title">
             <div className="eyebrow">{t.notFound.eyebrow}</div>
-            <h1 className="section-title">
+            <h1 id="not-found-title" className="section-title">
               {t.notFound.title}<br />
               <span className="text-acid">{t.notFound.accent}</span>
             </h1>
             <p className="not-found-text">{t.notFound.text}</p>
             <a href={homePath(language)} className="button-primary">
-              {t.notFound.cta}<ArrowUpRight size={17} />
+              {t.notFound.cta}<ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </section>
         )}
