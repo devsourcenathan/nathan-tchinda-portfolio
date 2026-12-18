@@ -8,7 +8,7 @@ export interface Localized {
 export const profile = {
   name: "Nathan Tchinda",
   role: "Fullstack Developer",
-  email: "contact@nathantchinda.com",
+  email: "tngislain@gmail.com",
   phone: "+237659497828",
   phoneDisplay: "+237 659 497 828",
   whatsapp: "https://wa.me/237659497828",

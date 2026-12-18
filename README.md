@@ -12,7 +12,7 @@ Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS,
   - `/en/projects/<id>/` — page projet en anglais
   - `/404.html` — vraie page 404 servie avec le statut HTTP 404
 - **Prérendu SEO (SSG)** : chaque route est rendue en HTML statique au build avec son propre `<title>`, sa description, sa canonical, ses liens `hreflang`, ses métadonnées Open Graph/Twitter et son JSON-LD (Person, WebSite, CreativeWork, BreadcrumbList).
-- **Formulaire de contact 100% frontend** : envoi direct depuis `src/lib/contact.ts`, sans dossier `functions/api`. Par défaut via FormSubmit AJAX pour `contact@nathantchinda.com`, avec repli `mailto:` pré-rempli en cas d'échec.
+- **Formulaire de contact 100% frontend** : envoi direct depuis `src/lib/contact.ts`, sans dossier `functions/api`. Par défaut via FormSubmit AJAX pour `tngislain@gmail.com`, avec repli `mailto:` pré-rempli en cas d'échec.
 - **Coordonnées visibles** dans le hero, la section contact (avec boutons copier), le menu mobile et le footer.
 - **Photo de profil** dans la section « À propos » (`public/profil.jpg`, optimisée en 1000×1000).
 - **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les 14 URLs et les alternates hreflang, image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`).
@@ -46,10 +46,10 @@ Le build exécute :
 Le formulaire envoie une requête `POST` directement depuis le navigateur vers :
 
 ```text
-https://formsubmit.co/ajax/contact@nathantchinda.com
+https://formsubmit.co/ajax/tngislain@gmail.com
 ```
 
-Aucune clé API ni fonction serveur n'est nécessaire. **Important** : la première soumission déclenche un e-mail d'activation dans la boîte `contact@nathantchinda.com` ; cliquez sur le lien de confirmation pour activer les envois.
+Aucune clé API ni fonction serveur n'est nécessaire. **Important** : la première soumission déclenche un e-mail d'activation dans la boîte `tngislain@gmail.com` ; cliquez sur le lien de confirmation pour activer les envois.
 
 Pour utiliser un autre service (Formspree, Web3Forms, etc.), définissez `VITE_CONTACT_ENDPOINT` dans un fichier `.env` (voir `.env.example`). Le payload envoyé contient `name`, `email`, `subject` et `message`.
 
