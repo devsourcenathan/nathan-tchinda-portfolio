@@ -14,7 +14,19 @@ const render = serverModule.render;
 const paths = serverModule.routePaths();
 const entries = serverModule.sitemapEntries();
 
-const template = fs.readFileSync(TEMPLATE_PATH, "utf8");
+function inlineStylesheet(html) {
+  return html.replace(
+    /<link\s+rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/,
+    (match, href) => {
+      const cssPath = path.join(DIST, href.replace(/^\//, ""));
+      if (!fs.existsSync(cssPath)) return match;
+      const css = fs.readFileSync(cssPath, "utf8").replace(/<\/style/gi, "<\\/style");
+      return `<style>${css}</style>`;
+    }
+  );
+}
+
+const template = inlineStylesheet(fs.readFileSync(TEMPLATE_PATH, "utf8"));
 
 const escapeHtml = (value) =>
   String(value)
@@ -90,10 +102,10 @@ function renderHead(templateHtml, seo) {
 function pageHtml(templateHtml, routePath) {
   const { html, seo } = render(routePath);
   let output = renderHead(templateHtml, seo);
-  if (routePath === "/" || routePath === "/en/") {
+  if ((routePath === "/" || routePath === "/en/") && !output.includes('rel="preload" as="image"')) {
     output = output.replace(
-      "</head>",
-      '    <link rel="preload" as="image" type="image/webp" href="/profil-640.webp" imagesrcset="/profil-640.webp 640w, /profil-1000.webp 1000w" imagesizes="(max-width: 480px) 82vw, (max-width: 980px) 74vw, 340px" fetchpriority="high" />\n  </head>'
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <link rel="preload" as="image" type="image/webp" href="/profil-640.webp" imagesrcset="/profil-640.webp 640w, /profil-1000.webp 1000w" imagesizes="(max-width: 480px) 82vw, (max-width: 980px) 74vw, 340px" fetchpriority="high" />'
     );
   }
   output = output.replace(

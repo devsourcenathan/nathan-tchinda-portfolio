@@ -58,6 +58,7 @@ export interface Project {
   /** Real screenshot of the live landing page (WebP, 960×600). */
   cover: string;
   coverSmall: string;
+  coverMedium: string;
   ogImage: string;
   /** Real screenshots shown on the project page. */
   screenshots: ProjectScreenshot[];
@@ -91,6 +92,7 @@ export const projects: Project[] = [
     symbol: "E",
     cover: "/projects/events/cover.webp",
     coverSmall: "/projects/events/cover-sm.webp",
+    coverMedium: "/projects/events/cover-md.webp",
     ogImage: "/projects/events/og.jpg",
     screenshots: [
       {
@@ -168,6 +170,7 @@ export const projects: Project[] = [
     symbol: "N",
     cover: "/projects/neftya/cover.webp",
     coverSmall: "/projects/neftya/cover-sm.webp",
+    coverMedium: "/projects/neftya/cover-md.webp",
     ogImage: "/projects/neftya/og.jpg",
     screenshots: [
       {
@@ -245,6 +248,7 @@ export const projects: Project[] = [
     symbol: "L",
     cover: "/projects/lakio/cover.webp",
     coverSmall: "/projects/lakio/cover-sm.webp",
+    coverMedium: "/projects/lakio/cover-md.webp",
     ogImage: "/projects/lakio/og.jpg",
     screenshots: [
       {
@@ -329,6 +333,7 @@ export const projects: Project[] = [
     symbol: "T",
     cover: "/projects/transfergratis/cover.webp",
     coverSmall: "/projects/transfergratis/cover-sm.webp",
+    coverMedium: "/projects/transfergratis/cover-md.webp",
     ogImage: "/projects/transfergratis/og.jpg",
     screenshots: [
       {
@@ -397,6 +402,7 @@ export const projects: Project[] = [
     symbol: "C",
     cover: "/projects/chukkchi/cover.webp",
     coverSmall: "/projects/chukkchi/cover-sm.webp",
+    coverMedium: "/projects/chukkchi/cover-md.webp",
     ogImage: "/projects/chukkchi/og.jpg",
     screenshots: [
       {
@@ -481,6 +487,7 @@ export const projects: Project[] = [
     symbol: "S",
     cover: "/projects/sekuu/cover.webp",
     coverSmall: "/projects/sekuu/cover-sm.webp",
+    coverMedium: "/projects/sekuu/cover-md.webp",
     ogImage: "/projects/sekuu/og.jpg",
     screenshots: [
       {

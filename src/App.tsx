@@ -29,7 +29,7 @@ function App({ route }: { route: Route }) {
     <div id="top" className="min-h-screen bg-ink text-white">
       <a href="#main-content" className="skip-link">{t.skip}</a>
       <SiteHeader route={route} t={t} />
-      <main id="main-content" className="relative z-10">
+      <main id="main-content" className="relative z-10" tabIndex={-1}>
         {route.kind === "home" && <HomePage language={language} t={t} />}
 
         {route.kind === "project" && project && (

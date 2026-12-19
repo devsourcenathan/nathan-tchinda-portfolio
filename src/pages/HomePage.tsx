@@ -140,7 +140,6 @@ export function HomePage({ language, t }: HomePageProps) {
                   height={1000}
                   loading="eager"
                   {...({ fetchpriority: "high" } as Record<string, string>)}
-                  decoding="async"
                 />
               </picture>
               <span className="hero-frame-overlay" aria-hidden="true" />
@@ -165,7 +164,7 @@ export function HomePage({ language, t }: HomePageProps) {
         </div>
       </div>
 
-      <section id="work" className="section-space container-shell scroll-mt-24" aria-labelledby="work-title">
+      <section id="work" className="section-space container-shell scroll-mt-24 cv-section" aria-labelledby="work-title">
         <div className="section-heading">
           <div>
             <div className="eyebrow">{t.work.eyebrow}</div>
@@ -189,7 +188,7 @@ export function HomePage({ language, t }: HomePageProps) {
                   <img
                     className="project-cover"
                     src={project.cover}
-                    srcSet={`${project.coverSmall} 480w, ${project.cover} 960w`}
+                    srcSet={`${project.coverSmall} 480w, ${project.coverMedium} 720w, ${project.cover} 960w`}
                     sizes="(max-width: 800px) 100vw, 560px"
                     width={960}
                     height={600}
@@ -272,7 +271,7 @@ export function HomePage({ language, t }: HomePageProps) {
         </div>
       </section>
 
-      <section id="services" className="section-space section-muted scroll-mt-24" aria-labelledby="services-title">
+      <section id="services" className="section-space section-muted scroll-mt-24 cv-section" aria-labelledby="services-title">
         <div className="container-shell">
           <div className="section-heading">
             <div>
@@ -301,7 +300,7 @@ export function HomePage({ language, t }: HomePageProps) {
         </div>
       </section>
 
-      <section className="section-space container-shell" aria-labelledby="process-title">
+      <section className="section-space container-shell cv-section" aria-labelledby="process-title">
         <div className="section-heading">
           <div>
             <div className="eyebrow">{t.process.eyebrow}</div>
@@ -320,7 +319,7 @@ export function HomePage({ language, t }: HomePageProps) {
         </div>
       </section>
 
-      <section id="about" className="section-space section-muted scroll-mt-24" aria-labelledby="about-title">
+      <section id="about" className="section-space section-muted scroll-mt-24 cv-section" aria-labelledby="about-title">
         <div className="container-shell about-grid">
           <div className="about-visual">
             <div className="about-frame">
@@ -355,7 +354,7 @@ export function HomePage({ language, t }: HomePageProps) {
         </div>
       </section>
 
-      <section id="stack" className="section-space container-shell scroll-mt-24" aria-labelledby="stack-title">
+      <section id="stack" className="section-space container-shell scroll-mt-24 cv-section" aria-labelledby="stack-title">
         <div className="section-heading">
           <div>
             <div className="eyebrow">{t.stack.eyebrow}</div>
@@ -383,7 +382,7 @@ export function HomePage({ language, t }: HomePageProps) {
         </div>
       </section>
 
-      <section id="faq" className="section-space section-muted scroll-mt-24" aria-labelledby="faq-title">
+      <section id="faq" className="section-space section-muted scroll-mt-24 cv-section" aria-labelledby="faq-title">
         <div className="container-shell faq-grid">
           <div>
             <div className="eyebrow">{t.faq.eyebrow}</div>
@@ -400,7 +399,7 @@ export function HomePage({ language, t }: HomePageProps) {
         </div>
       </section>
 
-      <section id="contact" className="section-space container-shell scroll-mt-24" aria-labelledby="contact-title">
+      <section id="contact" className="section-space container-shell scroll-mt-24 cv-section" aria-labelledby="contact-title">
         <div className="contact-top">
           <div>
             <div className="eyebrow">{t.contact.eyebrow}</div>

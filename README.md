@@ -18,7 +18,7 @@ Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS,
   - `/404.html` — vraie page 404 servie avec le statut HTTP 404
 - **Prérendu SEO (SSG)** : chaque route est rendue en HTML statique au build avec son propre `<title>`, sa description, sa canonical, ses liens `hreflang`, ses métadonnées Open Graph/Twitter et son JSON-LD (Person, WebSite, FAQPage, CreativeWork, BreadcrumbList, services).
 - **Agentic Browsing** : `public/llms.txt` (résumé Markdown pour les LLM), manifeste ARD `public/.well-known/ai-catalog.json` et `public/.well-known/ard.json` (même contenu), lien `<link rel="ai-catalog">` et directive `Agentmap:` dans `robots.txt`.
-- **Performance** : polices auto-hébergées (`public/fonts/*.woff2`, `font-display: swap`, préchargement Manrope), suppression de framer-motion et des Google Fonts, images WebP responsives, `sourcemap: false`, animations CSS avec `prefers-reduced-motion`.
+- **Performance** : polices auto-hébergées (`public/fonts/*.woff2`, `font-display: optional`, préchargement de Manrope et DM Mono), suppression de framer-motion et des Google Fonts, images WebP responsives (dont `cover-md` 720 px), préchargement de la photo du hero sur `/` et `/en/`, CSS critique inline injecté au prérendu, sections sous la ligne de flottaison en `content-visibility: auto`, suppression des animations d'entrée et du ticker pour un premier rendu immédiat, `sourcemap: false` et `prefers-reduced-motion`.
 - **Formulaire de contact 100% frontend** : envoi direct depuis `src/lib/contact.ts`, sans dossier `functions/api`. Par défaut via FormSubmit AJAX pour `tngislain@gmail.com`, avec repli `mailto:` pré-rempli en cas d'échec.
 - **Coordonnées visibles** dans le hero, la section contact (avec boutons copier), le menu mobile et le footer.
 - **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les 14 URLs et les alternates hreflang, image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`), accessibilité clavier (skip link, focus visible, labels explicites).
@@ -64,11 +64,11 @@ Le fichier actuel a été généré à partir des informations réelles du portf
 
 Chaque projet dispose dans `public/projects/<id>/` de :
 
-- `cover.webp` (960×600) et `cover-sm.webp` (480×300) pour la carte de la home ;
+- `cover.webp` (960×600), `cover-md.webp` (720×450) et `cover-sm.webp` (480×300) pour la carte de la home ;
 - `01.webp`, `02.webp`, `03.webp` (1440×900) et leurs variantes `-sm.webp` (720×450) pour la galerie de la page projet ;
 - `og.jpg` (1200×630) pour l'image sociale.
 
-Les chemins, tailles et textes alternatifs bilingues sont déclarés dans `src/data.ts` (`cover`, `coverSmall`, `screenshots`, `ogImage`). Pour remplacer une capture, déposez les nouveaux fichiers WebP aux mêmes dimensions et chemins, puis mettez à jour les `alt` dans `src/data.ts`.
+Les chemins, tailles et textes alternatifs bilingues sont déclarés dans `src/data.ts` (`cover`, `coverMedium`, `coverSmall`, `screenshots`, `ogImage`). Pour remplacer une capture, déposez les nouveaux fichiers WebP aux mêmes dimensions et chemins, puis mettez à jour les `alt` dans `src/data.ts`.
 
 ## Formulaire de contact (envoi direct)
 
@@ -108,6 +108,10 @@ Aucun fichier `_redirects` n'est nécessaire : les routes correspondent à de vr
 - **Polices** : les fichiers de `public/fonts/` sont déclarés dans `src/styles.css` via `@font-face` et préchargés dans `index.html`.
 - **Ressources pour agents/LLM** : `public/llms.txt`, `public/.well-known/ai-catalog.json` et `public/.well-known/ard.json` (gardez ces deux JSON identiques), `public/robots.txt` et `public/_headers`.
 
+## Auditer les performances
+
+Lancez Lighthouse sur le **build de production** (`npm run build && npm run preview`), jamais sur `npm run dev` (serveur de développement non minifié avec HMR : scores non représentatifs). Sur le build prérendu, les attributs `hreflang`, `canonical`, le JSON-LD et les ressources `llms.txt` / ARD sont bien servis, et les polices/images sont optimisées.
+
 ## Structure
 
 ```text
@@ -120,7 +124,7 @@ public/
     dm-mono-500-latin.woff2
     manrope-400-800-latin.woff2
   projects/
-    <id>/ (cover.webp, cover-sm.webp, 01..03.webp, *-sm.webp, og.jpg)
+    <id>/ (cover.webp, cover-md.webp, cover-sm.webp, 01..03.webp, *-sm.webp, og.jpg)
   _headers
   cv-nathan-tchinda.pdf
   favicon.svg
