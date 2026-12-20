@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import { projects } from "./data";
 import { getBlogArticle } from "./blog";
 import { translations } from "./translations";
@@ -62,6 +63,7 @@ function App({ route }: { route: Route }) {
         )}
       </main>
       <SiteFooter language={language} t={t} />
+      <Analytics />
     </div>
   );
 }

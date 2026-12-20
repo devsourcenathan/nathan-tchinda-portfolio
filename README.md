@@ -1,6 +1,6 @@
 # Nathan Tchinda — Portfolio
 
-Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS, prérendu en pages statiques et prévu pour un déploiement sur Cloudflare Pages.
+Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS, prérendu en pages statiques et déployé sur Vercel. Cloudflare sert uniquement à gérer le domaine et son DNS.
 
 ## Fonctionnalités
 
@@ -19,10 +19,10 @@ Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS,
 - **Prérendu SEO (SSG)** : chaque route est rendue en HTML statique au build avec son propre `<title>`, sa description, sa canonical, ses liens `hreflang`, ses métadonnées Open Graph/Twitter et son JSON-LD (Person, WebSite, FAQPage, CreativeWork, BreadcrumbList, services).
 - **Agentic Browsing** : `public/llms.txt` (résumé Markdown pour les LLM), manifeste ARD `public/.well-known/ai-catalog.json` et `public/.well-known/ard.json` (même contenu), lien `<link rel="ai-catalog">` et directive `Agentmap:` dans `robots.txt`.
 - **Performance** : polices auto-hébergées (`public/fonts/*.woff2`, `font-display: optional`, préchargement de Manrope et DM Mono), suppression de framer-motion et des Google Fonts, images WebP responsives (dont `cover-md` 720 px), préchargement de la photo du hero sur `/` et `/en/`, CSS critique inline injecté au prérendu, sections sous la ligne de flottaison en `content-visibility: auto`, suppression des animations d'entrée et du ticker pour un premier rendu immédiat, `sourcemap: false` et `prefers-reduced-motion`.
-- **Formulaire de contact avec Resend** : le navigateur appelle `/api/contact` et une Cloudflare Pages Function envoie l'e-mail côté serveur. La clé Resend reste dans les secrets Cloudflare ; un lien `mailto:` pré-rempli reste disponible en cas d'échec.
-- **Statistiques simples** : Cloudflare Web Analytics peut être activé dans les métriques du projet Pages, sans ajouter de service ni de code au site. Les pages du blog ont chacune leur URL, dont les variantes françaises et anglaises.
+- **Formulaire de contact avec Resend** : le navigateur appelle `/api/contact` et une Vercel Function envoie l'e-mail côté serveur. La clé Resend reste dans les variables d'environnement Vercel ; un lien `mailto:` pré-rempli reste disponible en cas d'échec.
+- **Statistiques simples** : Vercel Web Analytics compte les visiteurs et pages vues. Les URL propres du blog permettent de consulter chaque article et chacune de ses versions linguistiques.
 - **Coordonnées visibles** dans le hero, la section contact (avec boutons copier), le menu mobile et le footer.
-- **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les routes du portfolio et les articles Markdown (alternates hreflang inclus), image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`), accessibilité clavier (skip link, focus visible, labels explicites).
+- **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les routes du portfolio et les articles Markdown (alternates hreflang inclus), image sociale PNG 1200×630, manifest et accessibilité clavier (skip link, focus visible, labels explicites).
 
 ## Blog bilingue en Markdown
 
@@ -93,37 +93,35 @@ Les chemins, tailles et textes alternatifs bilingues sont déclarés dans `src/d
 
 ## Formulaire de contact avec Resend
 
-Le formulaire appelle la Cloudflare Pages Function `functions/api/contact.ts`, qui transmet les messages à l'API Resend. La clé API n'est jamais envoyée au navigateur. Le formulaire vérifie les champs, limite leur taille et utilise un champ honeypot pour filtrer les soumissions automatisées. En cas d'indisponibilité, le lien `mailto:` pré-rempli permet toujours d'écrire directement.
+Le navigateur envoie le formulaire à `api/contact.ts`, déployé automatiquement par Vercel à l'adresse `/api/contact`. Cette Vercel Function transmet les messages à l'API Resend. La clé API n'est jamais envoyée au navigateur. Le formulaire vérifie les champs, limite leur taille et utilise un champ honeypot pour filtrer les soumissions automatisées. En cas d'indisponibilité, le lien `mailto:` pré-rempli permet toujours d'écrire directement.
 
 Pour activer l'envoi en production :
 
 1. Ajoutez et vérifiez dans Resend un domaine que vous contrôlez, puis ajoutez les enregistrements DNS affichés par Resend.
 2. Créez une clé API avec l'accès **Sending**.
-3. Dans Cloudflare Pages → **Settings → Variables and Secrets**, ajoutez `RESEND_API_KEY` comme **secret**, puis `RESEND_FROM_EMAIL` (une adresse sur le domaine vérifié, par exemple `Nathan Tchinda <contact@votre-domaine.com>`) et `CONTACT_TO_EMAIL` (l'adresse qui reçoit les messages, actuellement `tngislain@gmail.com`).
-4. Redéployez le projet pour publier la Pages Function et les variables.
+3. Dans Vercel → **Project Settings → Environment Variables**, ajoutez `RESEND_API_KEY` comme variable sensible, puis `RESEND_FROM_EMAIL` (une adresse sur le domaine vérifié, par exemple `Nathan Tchinda <contact@votre-domaine.com>`) et `CONTACT_TO_EMAIL` (l'adresse qui reçoit les messages, actuellement `tngislain@gmail.com`). Appliquez-les à Production et Preview si vous souhaitez que le formulaire fonctionne sur les déploiements de test.
+4. Redéployez le projet pour publier la fonction et les variables.
 
-Pour le développement local avec Wrangler, copiez `.dev.vars.example` vers `.dev.vars` et renseignez les mêmes valeurs. Le fichier `.dev.vars` est ignoré par Git. Lancez ensuite le site buildé avec `npx wrangler pages dev dist` pour que la route `/api/contact` soit servie localement ; `npm run dev` seul ne lance pas les Pages Functions.
+Pour le développement local avec Vercel CLI, copiez `.env.example` vers `.env.local`, renseignez les valeurs, puis lancez `npx vercel dev`. Le fichier `.env.local` est ignoré par Git ; `npm run dev` seul ne lance pas la Vercel Function.
 
 ## Statistiques du site et du blog
 
-Cloudflare Web Analytics est l'option la plus simple ici : dans Cloudflare, ouvrez **Workers & Pages → votre projet → Metrics → Web Analytics → Enable**, puis redéployez le site. Cloudflare ajoute alors le beacon et affiche les visites, les pages vues et les performances dans **Web Analytics**.
+Vercel Web Analytics est déjà intégré au rendu React par `@vercel/analytics`. Dans Vercel, ouvrez **Analytics** pour ce projet et cliquez sur **Enable**, puis redéployez le site. Le tableau de bord affiche les visiteurs et pages vues.
 
-Pour les articles, consultez la dimension **Path** et filtrez `/blog/` ou `/en/blog/`. Chaque article a sa propre route, donc les deux langues et les articles peuvent être comparés par URL. Les premières données apparaissent après l'activation et de nouvelles visites.
+Dans la dimension **Pages**, chaque route apparaît séparément : filtrez `/blog/` pour les articles français ou `/en/blog/` pour les anglais, ou sélectionnez une URL précise pour voir ses statistiques. Vercel indique 50 000 événements inclus par mois sur le plan Hobby ; au-delà, la collecte se met en pause sans frais supplémentaires sur ce plan.
 
-## Déploiement Cloudflare Pages
+## Déploiement Vercel
 
-1. Poussez le projet dans un dépôt GitHub.
-2. Dans Cloudflare, ouvrez **Workers & Pages** puis créez une application **Pages** connectée au dépôt.
-3. Configurez :
+1. Connectez le dépôt GitHub à Vercel ou importez le dépôt dans **Add New → Project**.
+2. Configurez le projet :
    - Framework preset : `Vite`
    - Build command : `npm run build`
-   - Build output directory : `dist`
-   - Node.js compatibility : `20` ou version supérieure
-4. Configurez les variables Resend décrites plus haut dans **Settings → Variables and Secrets**.
-5. Activez Web Analytics depuis **Metrics** si vous souhaitez consulter les statistiques.
-6. Ajoutez le domaine personnalisé `nathantchinda.sekuu.com` dans **Custom domains**.
+   - Output directory : `dist`
+3. Ajoutez les variables Resend dans **Project Settings → Environment Variables**.
+4. Activez Web Analytics depuis **Analytics**.
+5. Ajoutez `nathantchinda.sekuu.com` au projet Vercel, puis configurez dans Cloudflare les enregistrements DNS que Vercel affiche.
 
-Aucun fichier `_redirects` n'est nécessaire : les routes correspondent à de vrais fichiers `index.html` prérendus et Cloudflare Pages sert automatiquement `dist/404.html` avec un statut 404 pour les URL inconnues.
+Les pages du portfolio et du blog sont pré-rendues en fichiers HTML statiques. Vercel découvre aussi la fonction de contact dans le dossier `api/` à la racine du dépôt.
 
 ## Personnalisation
 

@@ -39,13 +39,14 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-export async function onRequestPost({
-  request,
-  env
-}: {
-  request: Request;
-  env: ContactEnvironment;
-}): Promise<Response> {
+function getRuntimeEnvironment(): ContactEnvironment {
+  const runtime = globalThis as typeof globalThis & {
+    process?: { env?: Record<string, string | undefined> };
+  };
+  return runtime.process?.env ?? {};
+}
+
+export async function POST(request: Request): Promise<Response> {
   const origin = request.headers.get("Origin");
   if (origin) {
     try {
@@ -98,6 +99,7 @@ export async function onRequestPost({
     return jsonResponse({ error: "invalid-fields" }, 400);
   }
 
+  const env = getRuntimeEnvironment();
   const apiKey = env.RESEND_API_KEY?.trim();
   const from = env.RESEND_FROM_EMAIL?.trim();
   const to = env.CONTACT_TO_EMAIL?.trim();
