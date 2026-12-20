@@ -9,6 +9,7 @@ export interface BlogArticle {
   updatedAt?: string;
   tags: string[];
   image?: string;
+  ogImage?: string;
   content: string;
   readingMinutes: number;
 }
@@ -51,6 +52,7 @@ function parseMarkdownFile(path: string, raw: string): BlogArticle {
   const words = content.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
   const tags = metadata.tags;
   const image = metadata.image;
+  const ogImage = metadata.ogImage;
 
   return {
     slug,
@@ -61,6 +63,7 @@ function parseMarkdownFile(path: string, raw: string): BlogArticle {
     updatedAt: typeof metadata.updatedAt === "string" ? metadata.updatedAt : undefined,
     tags: Array.isArray(tags) ? tags : [],
     image: typeof image === "string" ? image : undefined,
+    ogImage: typeof ogImage === "string" ? ogImage : undefined,
     content,
     readingMinutes: Math.max(1, Math.ceil(words / 220))
   };

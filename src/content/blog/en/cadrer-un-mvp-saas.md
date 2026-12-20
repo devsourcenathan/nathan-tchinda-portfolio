@@ -3,6 +3,7 @@ title: "How to scope a SaaS MVP before you start coding"
 description: "A simple way to choose the problem, users and features for a first SaaS MVP before building too much."
 publishedAt: "2026-12-20"
 tags: [SaaS, MVP, Digital product]
+ogImage: "/blog/cadrer-un-mvp-saas-en.png"
 ---
 
 Building a SaaS product does not start with choosing a framework. First, understand **which problem is worth solving**, who has it and how you will recognize a real improvement.

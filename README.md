@@ -38,10 +38,11 @@ publishedAt: "2026-12-20"
 updatedAt: "2026-12-21"
 tags: [SaaS, Produit]
 image: "/blog/mon-image.jpg"
+ogImage: "/blog/mon-article-fr.png"
 ---
 ```
 
-`updatedAt` et `image` sont facultatifs. Placez les images dans `public/` et indiquez leur chemin depuis la racine du site. Le slug vient du nom de fichier : les routes sont `/blog/mon-article/` et `/en/blog/mon-article/`.
+`updatedAt`, `image` et `ogImage` sont facultatifs. `image` sert à illustrer l'article ; `ogImage` sert d'aperçu distinct au partage. `npm run og:generate` crée une image 1200×630 par version linguistique à partir du titre, des tags, de la description et de la photo de profil. Ajoutez le chemin produit dans le champ `ogImage` correspondant. Le slug vient du nom de fichier : les routes sont `/blog/mon-article/` et `/en/blog/mon-article/`.
 
 Le rendu prend en charge les titres, paragraphes, liens, images, emphase, listes, citations, lignes horizontales et blocs de code Markdown. Les pages d'articles sont prerendered avec une URL canonique, les alternates `hreflang`, les metadonnees de partage et les donnees structurees `BlogPosting`. La liste et les deux versions de chaque article sont ajoutees au sitemap lors du build.
 

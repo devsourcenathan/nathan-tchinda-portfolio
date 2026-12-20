@@ -15,6 +15,9 @@
 /projects/*
   Cache-Control: public, max-age=604800
 
+/blog/*
+  Cache-Control: public, max-age=604800
+
 /profil.jpg
   Cache-Control: public, max-age=604800
 

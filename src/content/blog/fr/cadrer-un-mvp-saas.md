@@ -3,6 +3,7 @@ title: "Comment cadrer un MVP SaaS avant de commencer à coder"
 description: "Une méthode simple pour choisir le problème, les utilisateurs et les fonctionnalités d'un premier MVP SaaS sans construire trop tôt."
 publishedAt: "2026-12-20"
 tags: [SaaS, MVP, Produit numérique]
+ogImage: "/blog/cadrer-un-mvp-saas-fr.png"
 ---
 
 Lancer un produit SaaS ne commence pas par le choix d'un framework. La première étape consiste à comprendre **quel problème mérite d'être résolu**, pour qui, et comment reconnaître une amélioration réelle.

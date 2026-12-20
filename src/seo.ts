@@ -214,9 +214,10 @@ function articleSeo(slug: string, lang: Language): Seo {
   const pathEn = blogPath("en", slug);
   const home = homePath(lang);
   const blog = blogPath(lang);
-  const ogImage = article.image?.startsWith("http")
-    ? article.image
-    : `${SITE_URL}${article.image?.startsWith("/") ? article.image : "/og-image.png"}`;
+  const articleImage = article.ogImage || article.image;
+  const ogImage = articleImage && /^https?:\/\//i.test(articleImage)
+    ? articleImage
+    : `${SITE_URL}${articleImage?.startsWith("/") ? articleImage : "/og-image.png"}`;
 
   return {
     lang,
