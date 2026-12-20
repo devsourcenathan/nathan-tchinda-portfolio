@@ -19,7 +19,8 @@ Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS,
 - **Prérendu SEO (SSG)** : chaque route est rendue en HTML statique au build avec son propre `<title>`, sa description, sa canonical, ses liens `hreflang`, ses métadonnées Open Graph/Twitter et son JSON-LD (Person, WebSite, FAQPage, CreativeWork, BreadcrumbList, services).
 - **Agentic Browsing** : `public/llms.txt` (résumé Markdown pour les LLM), manifeste ARD `public/.well-known/ai-catalog.json` et `public/.well-known/ard.json` (même contenu), lien `<link rel="ai-catalog">` et directive `Agentmap:` dans `robots.txt`.
 - **Performance** : polices auto-hébergées (`public/fonts/*.woff2`, `font-display: optional`, préchargement de Manrope et DM Mono), suppression de framer-motion et des Google Fonts, images WebP responsives (dont `cover-md` 720 px), préchargement de la photo du hero sur `/` et `/en/`, CSS critique inline injecté au prérendu, sections sous la ligne de flottaison en `content-visibility: auto`, suppression des animations d'entrée et du ticker pour un premier rendu immédiat, `sourcemap: false` et `prefers-reduced-motion`.
-- **Formulaire de contact 100% frontend** : envoi direct depuis `src/lib/contact.ts`, sans dossier `functions/api`. Par défaut via FormSubmit AJAX pour `tngislain@gmail.com`, avec repli `mailto:` pré-rempli en cas d'échec.
+- **Formulaire de contact avec Resend** : le navigateur appelle `/api/contact` et une Cloudflare Pages Function envoie l'e-mail côté serveur. La clé Resend reste dans les secrets Cloudflare ; un lien `mailto:` pré-rempli reste disponible en cas d'échec.
+- **Statistiques simples** : Cloudflare Web Analytics peut être activé dans les métriques du projet Pages, sans ajouter de service ni de code au site. Les pages du blog ont chacune leur URL, dont les variantes françaises et anglaises.
 - **Coordonnées visibles** dans le hero, la section contact (avec boutons copier), le menu mobile et le footer.
 - **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les routes du portfolio et les articles Markdown (alternates hreflang inclus), image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`), accessibilité clavier (skip link, focus visible, labels explicites).
 
@@ -90,17 +91,24 @@ Chaque projet dispose dans `public/projects/<id>/` de :
 
 Les chemins, tailles et textes alternatifs bilingues sont déclarés dans `src/data.ts` (`cover`, `coverMedium`, `coverSmall`, `screenshots`, `ogImage`). Pour remplacer une capture, déposez les nouveaux fichiers WebP aux mêmes dimensions et chemins, puis mettez à jour les `alt` dans `src/data.ts`.
 
-## Formulaire de contact (envoi direct)
+## Formulaire de contact avec Resend
 
-Le formulaire envoie une requête `POST` directement depuis le navigateur vers :
+Le formulaire appelle la Cloudflare Pages Function `functions/api/contact.ts`, qui transmet les messages à l'API Resend. La clé API n'est jamais envoyée au navigateur. Le formulaire vérifie les champs, limite leur taille et utilise un champ honeypot pour filtrer les soumissions automatisées. En cas d'indisponibilité, le lien `mailto:` pré-rempli permet toujours d'écrire directement.
 
-```text
-https://formsubmit.co/ajax/tngislain@gmail.com
-```
+Pour activer l'envoi en production :
 
-Aucune clé API ni fonction serveur n'est nécessaire. **Important** : la première soumission déclenche un e-mail d'activation dans la boîte `tngislain@gmail.com` ; cliquez sur le lien de confirmation pour activer les envois.
+1. Ajoutez et vérifiez dans Resend un domaine que vous contrôlez, puis ajoutez les enregistrements DNS affichés par Resend.
+2. Créez une clé API avec l'accès **Sending**.
+3. Dans Cloudflare Pages → **Settings → Variables and Secrets**, ajoutez `RESEND_API_KEY` comme **secret**, puis `RESEND_FROM_EMAIL` (une adresse sur le domaine vérifié, par exemple `Nathan Tchinda <contact@votre-domaine.com>`) et `CONTACT_TO_EMAIL` (l'adresse qui reçoit les messages, actuellement `tngislain@gmail.com`).
+4. Redéployez le projet pour publier la Pages Function et les variables.
 
-Pour utiliser un autre service (Formspree, Web3Forms, etc.), définissez `VITE_CONTACT_ENDPOINT` dans un fichier `.env` (voir `.env.example`). Le payload envoyé contient `name`, `email`, `subject` et `message`.
+Pour le développement local avec Wrangler, copiez `.dev.vars.example` vers `.dev.vars` et renseignez les mêmes valeurs. Le fichier `.dev.vars` est ignoré par Git. Lancez ensuite le site buildé avec `npx wrangler pages dev dist` pour que la route `/api/contact` soit servie localement ; `npm run dev` seul ne lance pas les Pages Functions.
+
+## Statistiques du site et du blog
+
+Cloudflare Web Analytics est l'option la plus simple ici : dans Cloudflare, ouvrez **Workers & Pages → votre projet → Metrics → Web Analytics → Enable**, puis redéployez le site. Cloudflare ajoute alors le beacon et affiche les visites, les pages vues et les performances dans **Web Analytics**.
+
+Pour les articles, consultez la dimension **Path** et filtrez `/blog/` ou `/en/blog/`. Chaque article a sa propre route, donc les deux langues et les articles peuvent être comparés par URL. Les premières données apparaissent après l'activation et de nouvelles visites.
 
 ## Déploiement Cloudflare Pages
 
@@ -111,8 +119,9 @@ Pour utiliser un autre service (Formspree, Web3Forms, etc.), définissez `VITE_C
    - Build command : `npm run build`
    - Build output directory : `dist`
    - Node.js compatibility : `20` ou version supérieure
-4. Ajoutez éventuellement la variable `VITE_CONTACT_ENDPOINT` dans **Settings → Variables and Secrets**.
-5. Ajoutez le domaine personnalisé `nathantchinda.sekuu.com` dans **Custom domains**.
+4. Configurez les variables Resend décrites plus haut dans **Settings → Variables and Secrets**.
+5. Activez Web Analytics depuis **Metrics** si vous souhaitez consulter les statistiques.
+6. Ajoutez le domaine personnalisé `nathantchinda.sekuu.com` dans **Custom domains**.
 
 Aucun fichier `_redirects` n'est nécessaire : les routes correspondent à de vrais fichiers `index.html` prérendus et Cloudflare Pages sert automatiquement `dist/404.html` avec un statut 404 pour les URL inconnues.
 

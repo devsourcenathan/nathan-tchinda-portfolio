@@ -77,7 +77,8 @@ export function HomePage({ language, t }: HomePageProps) {
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       subject: String(data.get("subject") || "").trim(),
-      message: String(data.get("message") || "").trim()
+      message: String(data.get("message") || "").trim(),
+      website: String(data.get("website") || "").trim()
     };
 
     if (!payload.name || !payload.subject || !payload.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
@@ -446,6 +447,10 @@ export function HomePage({ language, t }: HomePageProps) {
             </a>
           </div>
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <label className="contact-honeypot" aria-hidden="true" tabIndex={-1}>
+              Leave this field empty
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </label>
             <label>{t.contact.name}<input name="name" type="text" autoComplete="name" placeholder="John Doe" required /></label>
             <label>{t.contact.emailLabel}<input name="email" type="email" autoComplete="email" placeholder="john@company.com" required /></label>
             <label>{t.contact.subject}<input name="subject" type="text" placeholder={language === "fr" ? "Site web, application, automatisation..." : "Website, application, automation..."} required /></label>

@@ -5,19 +5,7 @@ export interface ContactPayload {
   email: string;
   subject: string;
   message: string;
-}
-
-/**
- * Direct frontend submission endpoint.
- * Defaults to FormSubmit's AJAX endpoint (no API key, no serverless function).
- * The first submission sends an activation e-mail to the destination inbox.
- * You can override it with VITE_CONTACT_ENDPOINT (Formspree, Web3Forms, etc.).
- */
-const DEFAULT_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
-
-export function getContactEndpoint(): string {
-  const configured = import.meta.env.VITE_CONTACT_ENDPOINT?.trim();
-  return configured || DEFAULT_ENDPOINT;
+  website?: string;
 }
 
 export function buildMailtoUrl(payload: ContactPayload): string {
@@ -29,33 +17,23 @@ export function buildMailtoUrl(payload: ContactPayload): string {
 }
 
 export async function sendContactMessage(payload: ContactPayload): Promise<void> {
-  const response = await fetch(getContactEndpoint(), {
+  const response = await fetch("/api/contact", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json"
     },
-    body: JSON.stringify({
-      name: payload.name,
-      email: payload.email,
-      subject: payload.subject,
-      message: payload.message,
-      _replyto: payload.email,
-      _subject: `Portfolio — ${payload.subject}`,
-      _template: "table",
-      _captcha: "false"
-    })
+    body: JSON.stringify(payload)
   });
 
   if (!response.ok) {
     throw new Error(`Contact request failed (${response.status})`);
   }
 
-  const data = (await response.json().catch(() => null)) as
-    | { success?: boolean | string; message?: string }
+  const result = (await response.json().catch(() => null)) as
+    | { success?: boolean }
     | null;
-
-  if (data && (data.success === false || data.success === "false")) {
-    throw new Error(data.message || "Contact request was rejected");
+  if (result?.success !== true) {
+    throw new Error("Contact request was not confirmed");
   }
 }
