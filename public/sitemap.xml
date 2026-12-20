@@ -126,4 +126,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/projects/sekuu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/projets/sekuu/" />
   </url>
+  <url>
+    <loc>https://nathantchinda.sekuu.com/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/blog/" />
+  </url>
+  <url>
+    <loc>https://nathantchinda.sekuu.com/en/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/blog/" />
+  </url>
+  <url>
+    <loc>https://nathantchinda.sekuu.com/blog/cadrer-un-mvp-saas/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/blog/cadrer-un-mvp-saas/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/blog/cadrer-un-mvp-saas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/blog/cadrer-un-mvp-saas/" />
+  </url>
+  <url>
+    <loc>https://nathantchinda.sekuu.com/en/blog/cadrer-un-mvp-saas/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nathantchinda.sekuu.com/blog/cadrer-un-mvp-saas/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nathantchinda.sekuu.com/en/blog/cadrer-un-mvp-saas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nathantchinda.sekuu.com/blog/cadrer-un-mvp-saas/" />
+  </url>
 </urlset>

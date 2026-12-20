@@ -21,7 +21,31 @@ Portfolio bilingue FR/EN construit avec React, TypeScript, Vite et Tailwind CSS,
 - **Performance** : polices auto-hébergées (`public/fonts/*.woff2`, `font-display: optional`, préchargement de Manrope et DM Mono), suppression de framer-motion et des Google Fonts, images WebP responsives (dont `cover-md` 720 px), préchargement de la photo du hero sur `/` et `/en/`, CSS critique inline injecté au prérendu, sections sous la ligne de flottaison en `content-visibility: auto`, suppression des animations d'entrée et du ticker pour un premier rendu immédiat, `sourcemap: false` et `prefers-reduced-motion`.
 - **Formulaire de contact 100% frontend** : envoi direct depuis `src/lib/contact.ts`, sans dossier `functions/api`. Par défaut via FormSubmit AJAX pour `tngislain@gmail.com`, avec repli `mailto:` pré-rempli en cas d'échec.
 - **Coordonnées visibles** dans le hero, la section contact (avec boutons copier), le menu mobile et le footer.
-- **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les 14 URLs et les alternates hreflang, image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`), accessibilité clavier (skip link, focus visible, labels explicites).
+- **SEO technique** : `robots.txt`, `sitemap.xml` généré avec les routes du portfolio et les articles Markdown (alternates hreflang inclus), image sociale PNG 1200×630, manifest, en-têtes de sécurité/cache Cloudflare (`public/_headers`), accessibilité clavier (skip link, focus visible, labels explicites).
+
+## Blog bilingue en Markdown
+
+Le blog est genere en pages statiques au meme moment que le portfolio. Chaque article doit exister en francais et en anglais avec le meme nom de fichier (le build signale une traduction manquante).
+
+1. Creez `src/content/blog/fr/mon-article.md` et `src/content/blog/en/mon-article.md`.
+2. Ajoutez en tete de chaque fichier :
+
+```yaml
+---
+title: "Titre de l'article"
+description: "Resume unique pour les moteurs de recherche et les apercus sociaux."
+publishedAt: "2026-12-20"
+updatedAt: "2026-12-21"
+tags: [SaaS, Produit]
+image: "/blog/mon-image.jpg"
+---
+```
+
+`updatedAt` et `image` sont facultatifs. Placez les images dans `public/` et indiquez leur chemin depuis la racine du site. Le slug vient du nom de fichier : les routes sont `/blog/mon-article/` et `/en/blog/mon-article/`.
+
+Le rendu prend en charge les titres, paragraphes, liens, images, emphase, listes, citations, lignes horizontales et blocs de code Markdown. Les pages d'articles sont prerendered avec une URL canonique, les alternates `hreflang`, les metadonnees de partage et les donnees structurees `BlogPosting`. La liste et les deux versions de chaque article sont ajoutees au sitemap lors du build.
+
+Relancez `npm run build`, puis deployez le contenu de `dist/` comme d'habitude. La publication se fait en ajoutant les fichiers au depot et ne necessite ni CMS ni base de donnees.
 
 ## Installation locale
 
@@ -45,20 +69,15 @@ Le build exécute :
 1. `tsc -b` — vérification TypeScript
 2. `vite build` — build client dans `dist/`
 3. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` — bundle serveur pour le prérendu
-4. `node scripts/prerender.mjs` — génère les 15 pages HTML statiques (`index.html`, `/en/`, pages projets FR/EN, `404.html`), le `sitemap.xml` et injecte le préchargement de la photo du hero sur les pages d'accueil
+4. `node scripts/prerender.mjs` — génère les pages HTML statiques du portfolio et du blog, `404.html`, le `sitemap.xml` et injecte le préchargement de la photo du hero sur les pages d'accueil
 
 ## CV (PDF)
 
 Le CV est servi depuis `public/cv-nathan-tchinda.pdf` et référencé par `profile.cv` dans `src/data.ts` (utilisé par tous les boutons de téléchargement).
 
-**Pour le remplacer par votre propre CV :**
+Le CV inclut maintenant le profil, les quatre expériences, les formations, les compétences techniques, les langues et les centres d'intérêt fournis. Son modèle source est `scripts/cv-template.html`.
 
-1. Déposez votre PDF dans `public/` (par exemple `public/cv-nathan-tchinda.pdf` pour écraser l'existant).
-2. Si vous changez de nom de fichier, mettez à jour `profile.cv` dans `src/data.ts`.
-3. Mettez à jour la section CV de `public/llms.txt` et l'entrée `/cv-nathan-tchinda.pdf` dans `public/_headers` si le nom change.
-4. Relancez `npm run build`.
-
-Le fichier actuel a été généré à partir des informations réelles du portfolio (profil, 6 projets, compétences, services, méthode, langues et contacts).
+Pour régénérer le PDF après une modification, lancez `npm run cv:generate`. La commande utilise Chrome ou Edge en mode headless et écrit le fichier dans `public/cv-nathan-tchinda.pdf`. Les liens de téléchargement existants continuent d'utiliser ce même chemin.
 
 ## Captures d'écran des projets
 

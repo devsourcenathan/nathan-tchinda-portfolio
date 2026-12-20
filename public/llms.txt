@@ -35,6 +35,13 @@
 - [Sekuu](https://nathantchinda.sekuu.com/projets/sekuu/): EdTech platform connecting students, instructors and administrators with courses, live sessions and online payments. Live site: https://sekuu.com/
 - [Sekuu Events](https://nathantchinda.sekuu.com/projets/events/): event website platform for weddings and celebrations — dedicated pages, schedule, WhatsApp invitations and RSVP. Live site: https://events.sekuu.com/
 
+## Blog
+
+- Blog in French: https://nathantchinda.sekuu.com/blog/
+- Blog in English: https://nathantchinda.sekuu.com/en/blog/
+- [How to scope a SaaS MVP before you start coding](https://nathantchinda.sekuu.com/en/blog/cadrer-un-mvp-saas/)
+- [Comment cadrer un MVP SaaS avant de commencer a coder](https://nathantchinda.sekuu.com/blog/cadrer-un-mvp-saas/)
+
 ## Stack
 
 React, Next.js, TypeScript, Tailwind CSS, Vite, Node.js, NestJS, Laravel, PostgreSQL, REST & GraphQL, Redis, Flutter, Dart, React Native, PWA, Cloudflare, AWS, Docker, GitHub Actions, OpenAI, Claude, RAG, n8n, Make, Figma.

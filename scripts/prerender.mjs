@@ -66,6 +66,12 @@ function renderHead(templateHtml, seo) {
   html = setMeta(html, "name", "twitter:image", seo.ogImage);
   html = setMeta(html, "name", "twitter:image:alt", seo.ogImageAlt);
 
+  if (seo.articlePublishedAt) {
+    html = setMeta(html, "property", "article:published_time", seo.articlePublishedAt);
+    html = setMeta(html, "property", "article:modified_time", seo.articleModifiedAt || seo.articlePublishedAt);
+    html = setMeta(html, "property", "article:author", seo.articleAuthor || "Nathan Tchinda");
+  }
+
   if (seo.canonical) {
     html = setMeta(html, "property", "og:url", seo.canonical);
     const canonicalTag = `<link rel="canonical" href="${escapeHtml(seo.canonical)}" />`;

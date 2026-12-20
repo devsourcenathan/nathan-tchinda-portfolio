@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "./data";
+import { getBlogArticle } from "./blog";
 import { translations } from "./translations";
 import { homePath, type Route } from "./router";
 import { getSeo } from "./seo";
@@ -8,6 +9,7 @@ import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
 import { HomePage } from "./pages/HomePage";
 import { ProjectPage } from "./pages/ProjectPage";
+import { BlogIndexPage, BlogPostPage } from "./pages/BlogPages";
 
 function App({ route }: { route: Route }) {
   const language = route.lang;
@@ -24,6 +26,7 @@ function App({ route }: { route: Route }) {
     ? projects.findIndex((project) => project.id === route.projectId)
     : -1;
   const project = projectIndex >= 0 ? projects[projectIndex] : null;
+  const article = route.kind === "article" ? getBlogArticle(route.slug, route.lang) : undefined;
 
   return (
     <div id="top" className="min-h-screen bg-ink text-white">
@@ -40,6 +43,9 @@ function App({ route }: { route: Route }) {
             t={t}
           />
         )}
+
+        {route.kind === "blog" && <BlogIndexPage language={language} />}
+        {route.kind === "article" && article && <BlogPostPage article={article} language={language} />}
 
         {route.kind === "notFound" && (
           <section className="not-found container-shell" aria-labelledby="not-found-title">

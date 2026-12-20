@@ -8,7 +8,7 @@ export const translations = {
         "Nathan Tchinda is a fullstack developer based in Cameroon building SaaS platforms, fintech products, AI-powered web applications and mobile experiences for clients worldwide."
     },
     skip: "Skip to content",
-    nav: { work: "Work", services: "Services", about: "About", contact: "Contact", start: "Let's talk", home: "Home" },
+    nav: { work: "Work", services: "Services", about: "About", contact: "Contact", blog: "Blog", start: "Let's talk", home: "Home" },
     hero: {
       eyebrow: "INDEPENDENT FULLSTACK DEVELOPER · CAMEROON",
       titleA: "I build digital",
@@ -141,7 +141,7 @@ export const translations = {
         "Nathan Tchinda, développeur fullstack au Cameroun : sites web, plateformes SaaS, applications fintech, IA appliquée et applications mobiles pour des clients partout dans le monde."
     },
     skip: "Aller au contenu",
-    nav: { work: "Projets", services: "Services", about: "À propos", contact: "Contact", start: "Discutons", home: "Accueil" },
+    nav: { work: "Projets", services: "Services", about: "À propos", contact: "Contact", blog: "Blog", start: "Discutons", home: "Accueil" },
     hero: {
       eyebrow: "DÉVELOPPEUR FULLSTACK INDÉPENDANT",
       titleA: "Je conçois des",

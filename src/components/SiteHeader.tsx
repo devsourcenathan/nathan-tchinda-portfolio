@@ -3,6 +3,7 @@ import { ArrowUpRight, Globe2, Mail, Menu, MessageCircle, X } from "lucide-react
 import { profile } from "../data";
 import type { Translation } from "../translations";
 import { alternatePath, homePath, type Route } from "../router";
+import { blogPath } from "../blog";
 
 interface SiteHeaderProps {
   route: Route;
@@ -22,7 +23,8 @@ export function SiteHeader({ route, t }: SiteHeaderProps) {
     ["work", t.nav.work, section("work")],
     ["services", t.nav.services, section("services")],
     ["about", t.nav.about, section("about")],
-    ["contact", t.nav.contact, section("contact")]
+    ["contact", t.nav.contact, section("contact")],
+    ["blog", t.nav.blog, blogPath(route.lang)]
   ];
   const closeMenu = () => setMenuOpen(false);
 

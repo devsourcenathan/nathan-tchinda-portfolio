@@ -1,6 +1,7 @@
 import { profile, projects, services, type Language } from "./data";
 import { homePath, projectPath, type Route } from "./router";
 import { translations } from "./translations";
+import { blogPath, getBlogArticle } from "./blog";
 
 export const SITE_URL = "https://nathantchinda.sekuu.com";
 
@@ -22,6 +23,9 @@ export interface Seo {
   ogImageAlt: string;
   robots: string;
   jsonLd: Record<string, unknown> | null;
+  articlePublishedAt?: string;
+  articleModifiedAt?: string;
+  articleAuthor?: string;
 }
 
 function personNode(lang: Language) {
@@ -169,9 +173,106 @@ function projectSeo(projectId: string, lang: Language): Seo {
   };
 }
 
+function blogSeo(lang: Language): Seo {
+  const pathFr = blogPath("fr");
+  const pathEn = blogPath("en");
+  const path = blogPath(lang);
+  const title = lang === "fr" ? "Blog — Nathan Tchinda, développeur fullstack" : "Blog — Nathan Tchinda, Fullstack Developer";
+  const description = lang === "fr"
+    ? "Articles et conseils pratiques sur la création de produits numériques, de SaaS et de logiciels utiles."
+    : "Articles and practical notes on building digital products, SaaS and useful software.";
+  return {
+    lang, title, description, canonical: `${SITE_URL}${path}`,
+    alternates: [
+      { hreflang: "fr", href: `${SITE_URL}${pathFr}` },
+      { hreflang: "en", href: `${SITE_URL}${pathEn}` },
+      { hreflang: "x-default", href: `${SITE_URL}${pathFr}` }
+    ],
+    ogType: "website", ogLocale: lang === "fr" ? "fr_FR" : "en_US",
+    ogLocaleAlternate: lang === "fr" ? "en_US" : "fr_FR",
+    ogImage: `${SITE_URL}/og-image.png`,
+    ogImageAlt: lang === "fr" ? "Blog de Nathan Tchinda" : "Nathan Tchinda's blog",
+    robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "@id": `${SITE_URL}${path}#blog`,
+      name: title,
+      description,
+      url: `${SITE_URL}${path}`,
+      inLanguage: lang,
+      author: { "@id": `${SITE_URL}/#person` },
+      publisher: { "@id": `${SITE_URL}/#person` }
+    }
+  };
+}
+
+function articleSeo(slug: string, lang: Language): Seo {
+  const article = getBlogArticle(slug, lang)!;
+  const path = blogPath(lang, slug);
+  const pathFr = blogPath("fr", slug);
+  const pathEn = blogPath("en", slug);
+  const home = homePath(lang);
+  const blog = blogPath(lang);
+  const ogImage = article.image?.startsWith("http")
+    ? article.image
+    : `${SITE_URL}${article.image?.startsWith("/") ? article.image : "/og-image.png"}`;
+
+  return {
+    lang,
+    title: `${article.title} | Nathan Tchinda`,
+    description: article.description,
+    canonical: `${SITE_URL}${path}`,
+    alternates: [
+      { hreflang: "fr", href: `${SITE_URL}${pathFr}` },
+      { hreflang: "en", href: `${SITE_URL}${pathEn}` },
+      { hreflang: "x-default", href: `${SITE_URL}${pathFr}` }
+    ],
+    ogType: "article",
+    ogLocale: lang === "fr" ? "fr_FR" : "en_US",
+    ogLocaleAlternate: lang === "fr" ? "en_US" : "fr_FR",
+    ogImage,
+    ogImageAlt: article.title,
+    robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    articlePublishedAt: article.publishedAt,
+    articleModifiedAt: article.updatedAt || article.publishedAt,
+    articleAuthor: profile.name,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        personNode(lang),
+        {
+          "@type": "BlogPosting",
+          "@id": `${SITE_URL}${path}#article`,
+          headline: article.title,
+          description: article.description,
+          datePublished: article.publishedAt,
+          dateModified: article.updatedAt || article.publishedAt,
+          author: { "@id": `${SITE_URL}/#person` },
+          publisher: { "@id": `${SITE_URL}/#person` },
+          mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${path}` },
+          image: ogImage,
+          inLanguage: lang,
+          keywords: article.tags.join(", ")
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: profile.name, item: `${SITE_URL}${home}` },
+            { "@type": "ListItem", position: 2, name: lang === "fr" ? "Blog" : "Blog", item: `${SITE_URL}${blog}` },
+            { "@type": "ListItem", position: 3, name: article.title, item: `${SITE_URL}${path}` }
+          ]
+        }
+      ]
+    }
+  };
+}
+
 export function getSeo(route: Route): Seo {
   if (route.kind === "home") return homeSeo(route.lang);
   if (route.kind === "project") return projectSeo(route.projectId, route.lang);
+  if (route.kind === "blog") return blogSeo(route.lang);
+  if (route.kind === "article" && getBlogArticle(route.slug, route.lang)) return articleSeo(route.slug, route.lang);
   return {
     lang: "fr",
     title: "Page introuvable — Nathan Tchinda",
