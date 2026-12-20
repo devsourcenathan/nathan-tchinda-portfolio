@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nathan Tchinda — Expérience et formation</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; color: #171a1f; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+    .sheet { width: 210mm; min-height: 297mm; background: #fff; }
+    .masthead { display: flex; height: 29mm; align-items: center; gap: 12px; border-bottom: 1.5mm solid #c7f36b; background: #0b0d10; padding: 5mm 16mm; color: #fff; }
+    .mark { display: grid; width: 13mm; height: 13mm; flex: 0 0 auto; place-items: center; border-radius: 6px; background: #c7f36b; color: #0b0d10; font-size: 23px; font-weight: 800; }
+    .head-copy { display: flex; flex-direction: column; gap: 3px; }
+    .head-copy h1 { margin: 0; font-size: 23px; line-height: 1; letter-spacing: -.45px; }
+    .head-copy p, .site { margin: 0; color: #c7f36b; font: 10px "Courier New", monospace; letter-spacing: 1.1px; text-transform: uppercase; }
+    .site { margin-left: auto; color: #b4bbc3; font-size: 9px; letter-spacing: .4px; text-transform: none; }
+    main { padding: 9mm 16mm 8mm; }
+    .section { margin-bottom: 7mm; }
+    .section-label { margin: 0 0 5px; color: #838c98; font: 9px "Courier New", monospace; letter-spacing: 1.6px; text-transform: uppercase; }
+    h2 { margin: 0 0 10px; border-bottom: 1px solid #d7dce2; padding: 0 0 6px; color: #111418; font-size: 20px; line-height: 1.15; letter-spacing: -.45px; }
+    .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .experience-card { min-height: 36mm; border-left: 3px solid #c7f36b; border-radius: 0 5px 5px 0; background: #f2f4f6; padding: 11px 12px 12px; break-inside: avoid; }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; }
+    .card-head h3 { margin: 0; color: #15191d; font-size: 12px; line-height: 1.25; }
+    .card-head time { flex: 0 0 auto; color: #697482; font-size: 9px; font-weight: 700; }
+    .company { margin-top: 5px; color: #557c13; font-size: 10px; font-weight: 700; }
+    .experience-card p { margin: 6px 0 0; color: #525c68; font-size: 9.5px; line-height: 1.45; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .education-card { border: 1px solid #e2e6e9; border-radius: 4px; padding: 10px 11px; }
+    .education-card h3 { margin: 0; color: #171a1f; font-size: 10.5px; line-height: 1.35; }
+    .education-card p { margin: 5px 0 0; color: #697482; font-size: 9.5px; }
+    .education-card time { float: right; color: #557c13; font: 9px "Courier New", monospace; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 15px; row-gap: 9px; }
+    .skill { color: #5a6570; font-size: 9.5px; line-height: 1.4; }
+    .skill strong { display: block; margin-bottom: 2px; color: #181c20; font-size: 9.5px; }
+    .profile-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 6mm; border-left: 3px solid #c7f36b; border-radius: 0 5px 5px 0; background: #0b0d10; padding: 12px 14px; color: #c6ccd2; }
+    .profile-strip strong { display: block; margin-bottom: 4px; color: #c7f36b; font: 8px "Courier New", monospace; letter-spacing: 1px; text-transform: uppercase; }
+    .profile-strip p { margin: 0; font-size: 9.5px; line-height: 1.45; }
+    .footer { display: flex; justify-content: space-between; margin-top: 5mm; border-top: 1px solid #d7dce2; padding-top: 6px; color: #838c98; font: 8px "Courier New", monospace; }
+    @media print { html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="mark" aria-hidden="true">N</div>
+      <div class="head-copy"><h1>Nathan Tchinda</h1><p>CV · Expérience &amp; formation</p></div>
+      <div class="site">nathantchinda.sekuu.com</div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="experience-title">
+        <p class="section-label">07 / Parcours professionnel</p>
+        <h2 id="experience-title">Expériences</h2>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <div class="card-head"><h3>Développeur fullstack</h3><time>Août 2024 – Nov. 2026</time></div>
+            <div class="company">LAZER SARL</div>
+            <p>Conception et développement d'applications internes et clientes avec React, React Native, Next.js, NestJS, Laravel et Tailwind CSS.</p>
+          </article>
+          <article class="experience-card">
+            <div class="card-head"><h3>Développeur fullstack</h3><time>Juin 2022 – Août 2024</time></div>
+            <div class="company">AFARA Technologies</div>
+            <p>Conception et développement d'applications internes et clientes avec React, Next.js, Flutter, Spring Boot, Laravel et Tailwind CSS.</p>
+          </article>
+          <article class="experience-card">
+            <div class="card-head"><h3>Stagiaire en développement web</h3><time>Janv. – Avr. 2021</time></div>
+            <div class="company">Jangolo</div>
+            <p>Développement d'une application interne de l'agence avec Laravel, Vue.js 3, Vuetify et les outils associés.</p>
+          </article>
+          <article class="experience-card">
+            <div class="card-head"><h3>Stagiaire en développement web</h3><time>Juin – Juil. 2020</time></div>
+            <div class="company">Envol Informatique</div>
+            <p>Participation au développement d'une application interne avec Laravel, Vue.js 3 et Vuetify.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="education-title">
+        <p class="section-label">08 / Formation</p>
+        <h2 id="education-title">Études</h2>
+        <div class="education-grid">
+          <article class="education-card"><time>2019 – 2021</time><h3>BTS en génie logiciel</h3><p>INSAM</p></article>
+          <article class="education-card"><time>2019</time><h3>Baccalauréat D</h3><p>CPO</p></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="additional-skills-title">
+        <p class="section-label">09 / Technologies complémentaires</p>
+        <h2 id="additional-skills-title">Environnements &amp; outils</h2>
+        <div class="skills-grid">
+          <div class="skill"><strong>Langages</strong>JavaScript, TypeScript, PHP, Java</div>
+          <div class="skill"><strong>Web &amp; mobile</strong>Vue.js 3, Vuetify, Electron, React Native, Flutter</div>
+          <div class="skill"><strong>Backend</strong>Spring Boot, NestJS, Laravel</div>
+          <div class="skill"><strong>Bases de données</strong>MySQL, PostgreSQL, SQLite, DynamoDB</div>
+          <div class="skill"><strong>Cloud &amp; services</strong>Firebase, Vercel, Neon, Render, Cloudflare, Supabase, AWS</div>
+          <div class="skill"><strong>Design &amp; outils</strong>Figma, Tailwind CSS, Ant Design, shadcn/ui, Git, GitHub, Bitbucket, Trello, Jira, Notion</div>
+        </div>
+      </section>
+
+      <section class="profile-strip" aria-label="Informations complémentaires">
+        <div><strong>Contact complémentaire</strong><p>sadenachbinathan@gmail.com · +237 654 19 96 97</p><p>Bafoussam, Cameroun</p></div>
+        <div><strong>Centres d'intérêt</strong><p>Manga &amp; anime · Musique · Football</p></div>
+      </section>
+
+      <footer class="footer"><span>Nathan Tchinda — CV · nathantchinda.sekuu.com</span><span>PAGE 3</span></footer>
+    </main>
+  </div>
+</body>
+</html>

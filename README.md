@@ -75,9 +75,9 @@ Le build exécute :
 
 Le CV est servi depuis `public/cv-nathan-tchinda.pdf` et référencé par `profile.cv` dans `src/data.ts` (utilisé par tous les boutons de téléchargement).
 
-Le CV inclut maintenant le profil, les quatre expériences, les formations, les compétences techniques, les langues et les centres d'intérêt fournis. Son modèle source est `scripts/cv-template.html`.
+Le PDF conserve les deux pages portfolio existantes et ajoute une troisième page assortie avec les quatre expériences, les formations, les technologies complémentaires, les coordonnées et les centres d'intérêt. Les données de base sont dans `scripts/cv-base.pdf` et la page ajoutée dans `scripts/cv-appendix.html`.
 
-Pour régénérer le PDF après une modification, lancez `npm run cv:generate`. La commande utilise Chrome ou Edge en mode headless et écrit le fichier dans `public/cv-nathan-tchinda.pdf`. Les liens de téléchargement existants continuent d'utiliser ce même chemin.
+Pour régénérer le PDF après une modification, lancez `npm run cv:generate`. La commande utilise Chrome ou Edge en mode headless et assemble les pages dans `public/cv-nathan-tchinda.pdf`. Les liens de téléchargement existants continuent d'utiliser ce même chemin.
 
 ## Captures d'écran des projets
 

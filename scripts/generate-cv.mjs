@@ -3,9 +3,11 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 const root = process.cwd();
-const template = path.join(root, "scripts", "cv-template.html");
+const base = path.join(root, "scripts", "cv-base.pdf");
+const template = path.join(root, "scripts", "cv-appendix.html");
 const output = path.join(root, "public", "cv-nathan-tchinda.pdf");
 const candidates = [
   process.env.CHROME_BIN,
@@ -27,6 +29,7 @@ if (!browser) {
 
 const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-cv-"));
 try {
+  const supplement = path.join(profileDir, "cv-supplement.pdf");
   const result = spawnSync(browser, [
     "--headless=new",
     "--disable-gpu",
@@ -34,16 +37,37 @@ try {
     "--no-default-browser-check",
     "--no-pdf-header-footer",
     `--user-data-dir=${profileDir}`,
-    `--print-to-pdf=${output}`,
+    `--print-to-pdf=${supplement}`,
     pathToFileURL(template).href
   ], { encoding: "utf8", timeout: 60000 });
 
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.error) throw result.error;
-  if (result.status !== 0 || !fs.existsSync(output) || fs.statSync(output).size < 1000) {
-    throw new Error("The CV PDF could not be generated.");
+  if (result.status !== 0 || !fs.existsSync(supplement) || fs.statSync(supplement).size < 1000) {
+    throw new Error("The CV supplement could not be generated.");
   }
+
+  const cv = await PDFDocument.load(fs.readFileSync(base));
+  const supplementDocument = await PDFDocument.load(fs.readFileSync(supplement));
+
+  // Update the English level in the existing contact panel to match the supplied CV.
+  const contactPage = cv.getPage(1);
+  const font = await cv.embedFont(StandardFonts.Helvetica);
+  const updatedContact = "Français (natif) · Anglais (conversationnel) · Basé au Cameroun, travaille avec des clients partout dans le monde.";
+  const fontSize = Math.min(8.6, 464 / font.widthOfTextAtSize(updatedContact, 1));
+  contactPage.drawRectangle({ x: 63, y: 143, width: 473, height: 16, color: rgb(0.043, 0.051, 0.063) });
+  contactPage.drawText(updatedContact, {
+    x: 66,
+    y: 148.6,
+    size: fontSize,
+    font,
+    color: rgb(0.69, 0.72, 0.76)
+  });
+
+  const addedPages = await cv.copyPages(supplementDocument, supplementDocument.getPageIndices());
+  addedPages.forEach((page) => cv.addPage(page));
+  fs.writeFileSync(output, await cv.save());
   console.log(`Generated ${path.relative(root, output)} (${fs.statSync(output).size} bytes).`);
 } finally {
   fs.rmSync(profileDir, { recursive: true, force: true });
